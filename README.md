@@ -2,189 +2,193 @@
 
 # 🌍🤖 World Labs Robotics Examples
 
-**Hyper-realistic "Digital Twins" for robotics training generated via World Labs LWMs**  
-*Powered by [World Labs](https://www.worldlabs.ai/)*
+**From a text prompt to a world a robot can collide with**  
+*Worlds from [World Labs Atlas](https://atlas.worldlabs.ai) · Physics in MuJoCo · GPU simulation on [AMD ROCm](https://rocm.blogs.amd.com/)*
 
-[![World Labs API](https://img.shields.io/badge/World%20Labs-API%20v1-black?style=for-the-badge&logo=openai&logoColor=white)](https://platform.worldlabs.ai)
+[![World Labs Atlas](https://img.shields.io/badge/World%20Labs-Atlas%20API-black?style=for-the-badge)](https://docs.atlas.worldlabs.ai)
+[![AMD ROCm](https://img.shields.io/badge/AMD-ROCm-ED1C24?style=for-the-badge&logo=amd&logoColor=white)](docs/AMD_ROCM.md)
 [![License](https://img.shields.io/badge/license-MIT-blue?style=for-the-badge)](LICENSE)
 [![Python](https://img.shields.io/badge/python-3.10%2B-green?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
-![Status](https://img.shields.io/badge/Status-Active-success?style=for-the-badge)
 
-[**📚 Documentation**](https://docs.worldlabs.ai) | [**🚀 Get Started**](#-quick-start) | [**🐙 GitHub Repo**](https://github.com/pgeedh/WorldLab-RoboticsExamples)
+[**🚀 Quick Start**](#-quick-start) | [**🎮 Simulation**](docs/SIMULATION_INTEGRATION.md) | [**🔴 AMD GPUs**](docs/AMD_ROCM.md) | [**📦 Marble shutdown**](docs/MARBLE_SHUTDOWN.md)
 
 </div>
 
 ---
 
 ## 📖 About
-**WorldLab Robotics Examples** bridges the gap between **Generative AI** and **Embodied Intelligence**. Traditional simulations are too sterile; real-world data is too expensive. We use **World Labs' Large World Models (LWMs)** to generate "Physically Grounded Digital Twins"—chaotic, photorealistic, and 3D-consistent environments engineering-grade spatial reasoning.
 
-Whether you are testing a **quadruped on a construction site**, a **manipulator in a messy bedroom**, or a **social robot in a hotel lobby**, this repository provides the "Digital Twin" blueprints you need.
-Physical intelligence requires physical data. This repository leverages the **World Labs API** to generate unlimited, photorealistic, and 3D-consistent environments ("Digital Twins") for robotics training—ranging from domestic chores to complex industrial assembly.
+Hand-built simulation scenes are usually too clean, and real-world data is expensive. This repository has 15 prompts for messy, realistic places where robots struggle, from a cluttered bedroom to a collapsed building, and the scripts to turn them into simulation scenes:
+
+```text
+prompt ──► Atlas: image, posed views, splats, mesh ──► MuJoCo scene ──► thousands of copies on an AMD GPU
+           generate_with_atlas.py                      build_mujoco_scene.py   run_mjwarp.py
+```
+
+AMD [completed its acquisition of World Labs](https://newsroom.amd.com/news/amd-completes-acquisition-world-labs/) in November 2026, so both ends of this pipeline now come from the same company. This is an independent project, not affiliated with or endorsed by AMD or World Labs.
 
 ## 📸 Visual Catalog & High-Fidelity Prompts
-Below are the "Digital Twin" blueprints available in this repository. Each prompt is engineered for specific robotics vision and interaction tasks.
+Each blueprint below targets a specific robotics vision or interaction task. The prompts are excerpts; the generation script uses the full versions in [`prompts/scenarios.json`](prompts/scenarios.json).
+
+> [!NOTE]
+> The 3D links that used to be here opened worlds that were not public ([#1](https://github.com/pgeedh/WorldLab-RoboticsExamples/issues/1)). They are gone rather than republished, because World Labs is [closing Marble on January 8, 2027](docs/MARBLE_SHUTDOWN.md) and no Marble link will open after that. You can generate any of these scenes with Atlas instead: see [Quick Start](#-quick-start).
 
 ### 🏠 Domestic & Residential
 
 #### Domestic Kitchen (Robotics Training)
 > **Prompt**: "A hyper-realistic, robot-centric digital twin of a modern domestic kitchen. Captured from a 1.2m height (robot eye level). Key interaction zones include a granite island with specific grasping targets..."
 
-[![Domestic Kitchen](worlds/api_renders/domestic_kitchen_robotics_thumbnail.jpg)]([https://marble.worldlabs.ai/world/7d2f87be-7c76-4367-873c-e6833b8965e5]([https://marble.worldlabs.ai/world/dd1ffaee-f8d5-4632-870e-c37e40d44237?mode=view](https://marble.worldlabs.ai/world/dd1ffaee-f8d5-4632-870e-c37e40d44237)))
-👉 **[Click to Explore 3D World]([[https://marble.worldlabs.ai/world/7d2f87be-7c76-4367-873c-e6833b8965e5](https://marble.worldlabs.ai/world/dd1ffaee-f8d5-4632-870e-c37e40d44237)](https://marble.worldlabs.ai/world/dd1ffaee-f8d5-4632-870e-c37e40d44237?mode=view))**
+![Domestic Kitchen](worlds/api_renders/domestic_kitchen_robotics_thumbnail.jpg)
+👉 **[Explore a similar public kitchen in 3D](https://marble.worldlabs.ai/world/dd1ffaee-f8d5-4632-870e-c37e40d44237)** (by XR_Bootcamp; opens until January 8, 2027)
 
 #### Cluttered Bedroom (Manipulation)
 > **Prompt**: "A physically simulated messy bedroom for high-complexity manipulation training... A tangled pile of laundry (red t-shirt, blue jeans, white socks) rests on an unmade bed..."
 
-[![Cluttered Bedroom](worlds/api_renders/cluttered_bedroom_manipulation_thumbnail.jpg)](https://marble.worldlabs.ai/world/627c431e-1d72-4337-b524-48aeba0d8036)
-👉 **[Click to Explore 3D World](https://marble.worldlabs.ai/world/627c431e-1d72-4337-b524-48aeba0d8036)**
+![Cluttered Bedroom](worlds/api_renders/cluttered_bedroom_manipulation_thumbnail.jpg)
 
 #### Messy Airbnb (Housekeeping)
 > **Prompt**: "A 'lived-in' living room state for housekeeping robots. An open suitcase sits on a rug, spilling patterned clothing... The scene tests the robot's ability to distinguish between 'trash' and 'personal items'..."
 
-[![Messy Airbnb](worlds/api_renders/messy_airbnb_living_room_thumbnail.jpg)](https://marble.worldlabs.ai/world/dc8c046a-f4ad-438f-afc7-e2bc5b124333)
-👉 **[Click to Explore 3D World](https://marble.worldlabs.ai/world/dc8c046a-f4ad-438f-afc7-e2bc5b124333)**
+![Messy Airbnb](worlds/api_renders/messy_airbnb_living_room_thumbnail.jpg)
 
 ### 🏭 Industrial & Logistics
 
 #### Industrial Warehouse (Navigation)
 > **Prompt**: "A precision-mapped industrial warehouse aisle. High-contrast yellow safety lines painted on polished concrete floors. Metal racking units... Fiducial markers (QR codes) visible on shelf edges..."
 
-[![Industrial Warehouse](worlds/api_renders/industrial_warehouse_logistics_thumbnail.jpg)](https://marble.worldlabs.ai/world/ab364263-7f65-4b97-b414-7773f1ae3fcd)
-👉 **[Click to Explore 3D World](https://marble.worldlabs.ai/world/ab364263-7f65-4b97-b414-7773f1ae3fcd)**
+![Industrial Warehouse](worlds/api_renders/industrial_warehouse_logistics_thumbnail.jpg)
 
 #### PCB Assembly Line (Fine Motor)
 > **Prompt**: "Macro-photography view of an electronics assembly workbench. A green PCB (Printed Circuit Board) is clamped in a holder... Nearby components: a tray of tiny 0402 resistors..."
 
-[![PCB Assembly](worlds/api_renders/electronic_assembly_line_pcb_thumbnail.jpg)](https://marble.worldlabs.ai/world/63914b19-8036-46a3-8d83-87bf29ab046a)
-👉 **[Click to Explore 3D World](https://marble.worldlabs.ai/world/63914b19-8036-46a3-8d83-87bf29ab046a)**
+![PCB Assembly](worlds/api_renders/electronic_assembly_line_pcb_thumbnail.jpg)
 
 #### Data Center (Cable Maintenance)
 > **Prompt**: "**System Role:** Senior Simulation Engineer specializing in Deformable Linear Objects (DLOs)... **Objective:** Generate a high-fidelity 3D simulation environment for 'Data Center Cable Remediation'..."
 
-[![Data Center](worlds/api_renders/data_center_wire_maintenance_thumbnail.jpg)](https://marble.worldlabs.ai/world/fcc76d94-2e36-4bae-bd34-65a725b4df50)
-👉 **[Click to Explore 3D World](https://marble.worldlabs.ai/world/fcc76d94-2e36-4bae-bd34-65a725b4df50)**
+![Data Center](worlds/api_renders/data_center_wire_maintenance_thumbnail.jpg)
 
 #### Automotive Robotic Cell (Welding)
 > **Prompt**: "A Next-Gen Automotive Welding Station. Two high-fidelity 6-DOF orange robotic arms (Glossy industrial paint) positioned for spot welding... Bright, clinical overhead LED strips (6500K) combined with intense localized blue-white welding arc light..."
 
-[![Automotive Cell](worlds/api_renders/automotive_assembly_robotic_cell_thumbnail.jpg)](https://marble.worldlabs.ai/world/f6291ad6-b1de-4a84-b4d7-def1f3374777)
-👉 **[Click to Explore 3D World](https://marble.worldlabs.ai/world/f6291ad6-b1de-4a84-b4d7-def1f3374777)**
+![Automotive Cell](worlds/api_renders/automotive_assembly_robotic_cell_thumbnail.jpg)
 
 ### 🏥 Service & Commercial
 
 #### Hotel Reception (Concierge)
 > **Prompt**: "A 5-star hotel lobby designed for social navigation. Polished marble floors reflecting the environment... The space is populated with 'ghost' proxies of people... Luggage carts with brass railings..."
 
-[![Hotel Reception](worlds/api_renders/hotel_reception_concierge_thumbnail.jpg)](https://marble.worldlabs.ai/world/ea143b63-9aaa-4731-82fa-699d319e3467)
-👉 **[Click to Explore 3D World](https://marble.worldlabs.ai/world/ea143b63-9aaa-4731-82fa-699d319e3467)**
+![Hotel Reception](worlds/api_renders/hotel_reception_concierge_thumbnail.jpg)
 
 #### Restaurant Dining (Crowded Nav)
 > **Prompt**: "A dense restaurant dining floor layout. Round tables covered in white cloth... Chairs are pulled out at irregular angles, narrowing the navigation path to <60cm. Ambient lighting is dim/moody..."
 
-[![Restaurant Dining](worlds/api_renders/restaurant_dining_service_thumbnail.jpg)](https://marble.worldlabs.ai/world/68cd246f-e7c0-4d70-a4a3-8114ca718fe1)
-👉 **[Click to Explore 3D World](https://marble.worldlabs.ai/world/68cd246f-e7c0-4d70-a4a3-8114ca718fe1)**
+![Restaurant Dining](worlds/api_renders/restaurant_dining_service_thumbnail.jpg)
 
 #### Hospital Corridor (Delivery)
 > **Prompt**: "A sterile, bright hospital corridor. High-gloss vinyl flooring. Walls are white with color-coded wayfinding strips. Obstacles include a crash cart... Lighting is clinical fluorescent..."
 
-[![Hospital Corridor](worlds/api_renders/hospital_corridor_medic_thumbnail.jpg)](https://marble.worldlabs.ai/world/5d1910e6-388c-427e-b46b-3afcd3f37da1)
-👉 **[Click to Explore 3D World](https://marble.worldlabs.ai/world/5d1910e6-388c-427e-b46b-3afcd3f37da1)**
+![Hospital Corridor](worlds/api_renders/hospital_corridor_medic_thumbnail.jpg)
 
 #### Supermarket Shelves (Inventory)
 > **Prompt**: "A planogram-compliant supermarket aisle. Shelves are fully stocked with colorful cereal boxes... Several items are intentionally missing (out-of-stock) to test gap detection. Price tags on the shelf edge are legible..."
 
-[![Supermarket](worlds/api_renders/retail_supermarket_shelves_thumbnail.jpg)](https://marble.worldlabs.ai/world/617f71d8-cdc2-482a-9404-f7b52742b7f5)
-👉 **[Click to Explore 3D World](https://marble.worldlabs.ai/world/617f71d8-cdc2-482a-9404-f7b52742b7f5)**
+![Supermarket](worlds/api_renders/retail_supermarket_shelves_thumbnail.jpg)
 
 ### 🚧 Outdoor & Unstructured
 
 #### City Sidewalk (Delivery Rover)
 > **Prompt**: "First-person view from a delivery rover on a city sidewalk. Paved concrete slabs with cracks and chewing gum stains. A fire hydrant (red) and a parking meter (gray) act as static obstacles..."
 
-[![City Sidewalk](worlds/api_renders/city_sidewalk_delivery_thumbnail.jpg)](https://marble.worldlabs.ai/world/f55d87b3-5b04-4957-b0c6-c5b61b2515cc)
-👉 **[Click to Explore 3D World](https://marble.worldlabs.ai/world/f55d87b3-5b04-4957-b0c6-c5b61b2515cc)**
+![City Sidewalk](worlds/api_renders/city_sidewalk_delivery_thumbnail.jpg)
 
 #### Construction Site (Quadruped Locomotion)
 > **Prompt**: "An active, high-density construction zone... Chaotic mix of deep mud, loose gravel (grain size 2-5cm), and compacted sand. Obstacles: Scattered wooden pallets (broken), irregular piles of red bricks, and protruding bright orange safety rebar..."
 
-[![Construction Site](worlds/api_renders/construction_site_inspection_thumbnail.jpg)](https://marble.worldlabs.ai/world/34fa8a79-cf28-4301-bf4d-18dad73beae3)
-👉 **[Click to Explore 3D World](https://marble.worldlabs.ai/world/34fa8a79-cf28-4301-bf4d-18dad73beae3)**
+![Construction Site](worlds/api_renders/construction_site_inspection_thumbnail.jpg)
 
 #### Disaster Zone (Search & Rescue)
 > **Prompt**: "A simulated post-earthquake rubble pile. Broken slabs of concrete, twisted rebar, and shattered glass... Atmospheric dust/haze reduces visibility to 80%. Lighting is low-angle, simulating dusk..."
 
-[![Disaster Zone](worlds/api_renders/disaster_rubble_search_thumbnail.jpg)](https://marble.worldlabs.ai/world/c1960823-f5ab-408c-b105-1db841f49276)
-👉 **[Click to Explore 3D World](https://marble.worldlabs.ai/world/c1960823-f5ab-408c-b105-1db841f49276)**
+![Disaster Zone](worlds/api_renders/disaster_rubble_search_thumbnail.jpg)
 
 #### Agricultural Field (Perception)
 > **Prompt**: "A robotic agriculture perception dataset. Parallel rows of green corn crops, approximately 1.5m high. The inter-row path is dirt with random weeds. Sunlight is directly overhead (noon)..."
 
-[![Agricultural Field](worlds/api_renders/agricultural_field_crop_thumbnail.jpg)](https://marble.worldlabs.ai/world/0b265eee-01c6-4c5c-8a0b-8ec9ac53d9da)
-👉 **[Click to Explore 3D World](https://marble.worldlabs.ai/world/0b265eee-01c6-4c5c-8a0b-8ec9ac53d9da)**
+![Agricultural Field](worlds/api_renders/agricultural_field_crop_thumbnail.jpg)
 
 ---
 
 ## 📂 Repository Structure
 
-- **`scripts/`**:
-    - `generate_with_api.py`: **(Core Tool)** A powerful script pre-loaded with 15+ robotics scenarios to generate 3D worlds on demand.
-- **`prompts/`**:
-    - `core_collection.json`: Structured JSON tasks linked to specific environments (e.g., "Plug in ethernet cable" -> "Data Center").
-- **`worlds/`**:
-    - `api_renders/`: The output directory where your generated world thumbnails and assets are saved.
+| Path | What it is |
+| --- | --- |
+| [`prompts/scenarios.json`](prompts/scenarios.json) | The 15 world prompts |
+| [`prompts/core_collection.json`](prompts/core_collection.json) | Robot tasks to try in those worlds, such as "plug in the Ethernet cable" |
+| [`scripts/generation/generate_with_atlas.py`](scripts/generation/generate_with_atlas.py) | Prompt to splats, mesh and collision boxes |
+| [`scripts/sim/build_mujoco_scene.py`](scripts/sim/build_mujoco_scene.py) | World Labs GLB to a MuJoCo scene with working collision |
+| [`scripts/sim/run_mjwarp.py`](scripts/sim/run_mjwarp.py) | Many copies of a scene at once with MuJoCo Warp |
+| [`scripts/archive_marble.py`](scripts/archive_marble.py) | Saves Marble worlds before the shutdown |
+| [`scripts/check_links.py`](scripts/check_links.py) | Finds world links that are not public |
 
 ## ⚡ Quick Start
 
-### 1. Prerequisite
-You need a [World Labs Platform](https://platform.worldlabs.ai) account and API key.
+```bash
+python3 -m pip install -r requirements.txt
+```
 
-1. Create a `.env` file:
-   ```bash
-   cp .env.example .env
-   ```
-2. Add your key:
-   ```
-   WLT_API_KEY=wl_...
-   ```
+### 1. Try the simulation, no API key needed
 
-### 2. Generate Worlds
-We have automated the creation of reference environments. Run the script to generate verified scenarios:
+This uses an example mesh that World Labs publishes:
 
 ```bash
-# Generates all configured scenarios using the World Labs API
-python3 scripts/generation/generate_with_api.py
+curl -LO https://wlt-ai-cdn.art/example_exports/rustic_kitchen_with_natural_light/rustic_kitchen_with_natural_light_collider.glb
+python3 scripts/sim/build_mujoco_scene.py rustic_kitchen_with_natural_light_collider.glb \
+  --source marble-api --out worlds/sim/kitchen
+python3 scripts/sim/run_mjwarp.py worlds/sim/kitchen/scene.xml --worlds 4
 ```
 
-*Note: This utilizes the `Marble 0.1-mini` model for speed and efficiency.*
+![The example kitchen in MuJoCo: the World Labs mesh on the left, the collision boxes built from it on the right](docs/mujoco_kitchen.png)
 
-### 3. Use the Prompts
-Load our structured prompts to test your robot's reasoning against these worlds.
-```python
-import json
-with open("prompts/core_collection.json", "r") as f:
-    tasks = json.load(f)
+To look around, run `python3 -m mujoco.viewer --mjcf=worlds/sim/kitchen/scene.xml`. Press `3` to show or hide the collision boxes.
 
-# Example: Get a task for the Data Center environment
-cable_task = [t for t in tasks[1]["prompts"] if t["id"] == "manip_cable_01"][0]
-print(f"Task: {cable_task['task']}")
+### 2. Generate your own world
+
+Create a key on the [Atlas developers page](https://atlas.worldlabs.ai/developers), then:
+
+```bash
+export ATLAS_API_KEY=...
+python3 scripts/generation/generate_with_atlas.py views domestic_kitchen_robotics   # check the images it saves
+python3 scripts/generation/generate_with_atlas.py world domestic_kitchen_robotics   # draft splats and mesh
 ```
 
-## 📚 Tutorials & Integrations
+These calls cost credits. The script stops between the two stages so you can check the views before paying for the 3D reconstruction. It prints the command for building the simulation scene when it finishes.
 
-### 🎮 Sim-to-Real with NVIDIA Isaac Sim & MuJoCo
-Want to take these "Digital Twins" into a physics-based simulator? Check out our complete integration guide:
-**[📖 Simulation Integration Guide: Isaac Sim & MuJoCo](docs/SIMULATION_INTEGRATION.md)**
+### 3. Scale up on an AMD GPU
 
-Also check out our Medium article for a deep dive:
-**[From Imagination to Simulation: A Complete Guide to Importing World Labs Marble Models into NVIDIA Isaac Sim](https://medium.com/@geedhpruthvi/from-imagination-to-simulation-a-complete-guide-to-importing-world-labs-marble-models-into-nvidia-69dde0ed5d6e?postPublishedType=initial)**
+[docs/AMD_ROCM.md](docs/AMD_ROCM.md) runs the same scene in AMD's MuJoCo Warp container.
+
+### Working with a coding agent
+
+World Labs publishes [agent skills for Atlas](https://github.com/worldlabsai/skills) and an [MCP server](https://docs.atlas.worldlabs.ai/mcp).
+
+## 📚 Tutorials
+
+- [Simulation guide: MuJoCo and Isaac Sim](docs/SIMULATION_INTEGRATION.md)
+- [Importing World Labs Marble models into NVIDIA Isaac Sim](https://medium.com/@geedhpruthvi/from-imagination-to-simulation-a-complete-guide-to-importing-world-labs-marble-models-into-nvidia-69dde0ed5d6e) (Medium; written for Marble)
 
 ## 🤝 Contributing
+
 Have a new robotics use case?
+
 1. Fork the repo.
-2. Add your scenario to `generate_with_api.py`.
-3. Add a corresponding task to `prompts/core_collection.json`.
-4. Submit a Pull Request!
+2. Add your prompt to `prompts/scenarios.json`.
+3. Add a matching task to `prompts/core_collection.json`.
+4. Run `python3 -m pytest` and `python3 scripts/check_links.py`, then open a pull request.
+
+## 🙏 Built with
+
+[World Labs](https://github.com/worldlabsai) (Atlas) · [AMD](https://github.com/AMD) (ROCm, and the ROCm ports of [MuJoCo Warp](https://github.com/AMD-Ecosystem/mujoco_warp) and [Genesis](https://github.com/AMD-Ecosystem/Genesis)) · [MuJoCo](https://github.com/google-deepmind/mujoco)
 
 ## 📜 License
 MIT License.

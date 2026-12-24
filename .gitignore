@@ -3,3 +3,7 @@ __pycache__/
 *.pyc
 .DS_Store
 worlds/mujoco_renders/
+worlds/archive/
+worlds/atlas/
+worlds/sim/
+.pytest_cache/
