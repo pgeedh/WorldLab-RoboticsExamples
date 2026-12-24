@@ -1,20 +1,34 @@
 <div align="center">
 
-# 🌍🤖 World Labs Robotics Examples
+# 🌍🤖 World Labs Robotics Examples: Version 2
 
 **From a text prompt to a world a robot can collide with**  
 *Worlds from [World Labs Atlas](https://atlas.worldlabs.ai) · Physics in MuJoCo · GPU simulation on [AMD ROCm](https://rocm.blogs.amd.com/)*
 
+[![Version](https://img.shields.io/badge/version-2.0-success?style=for-the-badge)](#-version-2)
 [![World Labs Atlas](https://img.shields.io/badge/World%20Labs-Atlas%20API-black?style=for-the-badge)](https://docs.atlas.worldlabs.ai)
 [![AMD ROCm](https://img.shields.io/badge/AMD-ROCm-ED1C24?style=for-the-badge&logo=amd&logoColor=white)](docs/AMD_ROCM.md)
 [![License](https://img.shields.io/badge/license-MIT-blue?style=for-the-badge)](LICENSE)
 [![Python](https://img.shields.io/badge/python-3.10%2B-green?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
 
-[**🚀 Quick Start**](#-quick-start) | [**🎮 Simulation**](docs/SIMULATION_INTEGRATION.md) | [**🔴 AMD GPUs**](docs/AMD_ROCM.md) | [**📦 Marble shutdown**](docs/MARBLE_SHUTDOWN.md)
+[**🆕 Version 2**](#-version-2) | [**🚀 Quick Start**](#-quick-start) | [**🎮 Simulation**](docs/SIMULATION_INTEGRATION.md) | [**🔴 AMD GPUs**](docs/AMD_ROCM.md) | [**📦 Marble shutdown**](docs/MARBLE_SHUTDOWN.md)
 
 </div>
 
 ---
+
+## 🆕 Version 2
+
+**World Labs is deactivating Marble on January 8, 2027.** Version 1 of this project was built on Marble, so I am updating it to Version 2, which runs on World Labs Atlas (Marble's replacement) and adds simulation on AMD GPUs.
+
+| | Version 1 | Version 2 |
+| --- | --- | --- |
+| **World generation** | Marble 0.1-mini | [Atlas](https://docs.atlas.worldlabs.ai): images, posed views, Gaussian splats and meshes |
+| **Simulation** | Manual import steps | One command builds a MuJoCo scene with working collision |
+| **Scale** | One scene at a time | Many copies at once with MuJoCo Warp, with a [guide for AMD Instinct GPUs](docs/AMD_ROCM.md) |
+| **Your Marble worlds** | Online until January 8, 2027 | [Saved to your computer](docs/MARBLE_SHUTDOWN.md) with one script |
+
+The 15 scenarios and the robot tasks carry over from Version 1.
 
 ## 📖 About
 
@@ -31,7 +45,7 @@ AMD [completed its acquisition of World Labs](https://newsroom.amd.com/news/amd-
 Each blueprint below targets a specific robotics vision or interaction task. The prompts are excerpts; the generation script uses the full versions in [`prompts/scenarios.json`](prompts/scenarios.json).
 
 > [!NOTE]
-> The 3D links that used to be here opened worlds that were not public ([#1](https://github.com/pgeedh/WorldLab-RoboticsExamples/issues/1)). They are gone rather than republished, because World Labs is [closing Marble on January 8, 2027](docs/MARBLE_SHUTDOWN.md) and no Marble link will open after that. You can generate any of these scenes with Atlas instead: see [Quick Start](#-quick-start).
+> The images are from Version 1, made with Marble. Their 3D links are gone because those worlds were not public ([#1](https://github.com/pgeedh/WorldLab-RoboticsExamples/issues/1)), and no Marble link will open after January 8, 2027. You can generate any of these scenes with Version 2: see [Quick Start](#-quick-start).
 
 ### 🏠 Domestic & Residential
 
