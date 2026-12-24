@@ -1,12 +1,12 @@
 # Run a generated world on an AMD GPU
 
-[MuJoCo Warp](https://rocm.blogs.amd.com/artificial-intelligence/mujoco-warp/README.html) steps thousands of copies of a scene at once on a GPU, which is what reinforcement learning needs. AMD maintains a ROCm port for its Instinct GPUs, and scenes from this repository load in it as they are.
+[MuJoCo Warp](https://rocm.blogs.amd.com/artificial-intelligence/mujoco-warp/README.html) steps thousands of copies of a scene at once on a GPU, which is what reinforcement learning needs. AMD maintains a ROCm port for its Instinct GPUs, and scenes from this repository should load in it without changes.
 
 > **Not yet tested on AMD hardware.** `run_mjwarp.py` has been run on a CPU with the standard MuJoCo Warp packages. The container steps below follow AMD's guide. If you run them, please open an issue with your GPU and the printed speed.
 
 ## 1. Build a scene
 
-On any machine, follow step 1 or 2 of the [Quick Start](../README.md#-quick-start). You need the folder with `scene.xml` and `visual.obj`.
+Use a ready-made one from [`worlds/mujoco/`](../worlds/mujoco), or build your own with the [Quick Start](../README.md#-quick-start).
 
 ## 2. Build AMD's container
 
@@ -23,6 +23,8 @@ docker build --network=host -f docker/rocm/Dockerfile --target mujocowarp_gfx950
 | Instinct MI350X, MI355X | `mujocowarp_gfx950` |
 | Instinct MI300X, MI325X | `mujocowarp_gfx942` |
 
+On an MI300X or MI325X, replace `gfx950` with `gfx942` everywhere in both commands, including the image name.
+
 Do not run `pip install -r requirements.txt` inside the container: the `warp-lang` package on PyPI is built for NVIDIA GPUs and would replace AMD's.
 
 ## 3. Run it
@@ -32,7 +34,7 @@ From the root of this repository:
 ```bash
 docker run --rm -it --device /dev/kfd --device /dev/dri --group-add video --shm-size 16G \
   -v "$PWD":/workspace/output -w /workspace/output mujoco-warp:gfx950 \
-  python scripts/sim/run_mjwarp.py worlds/sim/kitchen/scene.xml --worlds 1024 --device cuda:0
+  python scripts/sim/run_mjwarp.py worlds/mujoco/laundromat_cloth_folding/scene.xml --worlds 1024 --device cuda:0
 ```
 
 `cuda:0` is correct: Warp and PyTorch use that name for AMD GPUs too. The script drops test spheres into every copy, then prints the speed and how many the world's collision held.

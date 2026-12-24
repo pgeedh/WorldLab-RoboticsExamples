@@ -1,63 +1,63 @@
 [
   {
     "name": "domestic_kitchen_robotics",
-    "prompt": "**System Role:** Senior Perception Engineer. **Scene:** A neglected 1BHK kitchen in chaotic disarray. **Atmosphere:** Post-dinner catastrophe. **Details:** The laminate counter is slick with spilled oil (hazard for suction cups). A stack of white ceramic plates is precariously balanced, ready to topple. A clear glass bowl is virtually invisible against the wet sink. On the floor, a silver spoon lies hidden in a pattern of linoleum cracks—a geometric trap for wheel odometry. **Lighting:** Single flickering fluorescent bulb, creating strobing shadows."
+    "prompt": "A modern domestic kitchen seen from robot eye level, 1.2 metres high. A granite island in the centre holds a white ceramic mug, a clear glass bowl, a stack of plates and a wooden cutting board with a tomato. Oak cabinets and a steel sink line the back wall, a fridge stands on the right. Pale tile floor with a small spill near the island. Soft morning light from a window on the left."
   },
   {
     "name": "cluttered_bedroom_manipulation",
-    "prompt": "**System Role:** Cloth Manipulation Specialist. **Scene:** A severe 'hoarder-lite' bedroom scenario. **Atmosphere:** Overwhelming textural density. **Details:** The bed is buried under a mountain of inter-tangled fabrics: stiff denim jeans knotted around sheer silk scarves (high friction variance). The hardwood floor is covered in a minefield of small, rigid LEGO bricks and slippery glossy magazine pages. **Lighting:** Harsh dawn sunlight beaming directly into the sensor, causing lens flare and blindness."
+    "prompt": "A small messy bedroom seen from standing eye level. An unmade bed on the left is covered by a tangled pile of laundry with a red t-shirt, blue jeans and white socks. A wooden desk with books and an open drawer stands at the back, and a woven laundry hamper on the right. Magazines and small toy bricks lie on the hardwood floor. Low sunlight through half-open curtains."
   },
   {
     "name": "messy_airbnb_living_room",
-    "prompt": "**System Role:** Service Logic Architect. **Scene:** A party aftermath in a rental. **Atmosphere:** Semantic nightmare. **Details:** The visual clutter is deceptive: a 'valuable' open laptop is nearly indistinguishable from 'trash' pizza boxes due to similar matte black textures. A patterned Persian rug hides small dropped items like keys and coins (camouflaged objects). **Lighting:** Mixed color temperature—warm tungsten lamps vs. cool daylight window, confusing white balance."
+    "prompt": "A lived-in holiday rental living room seen from standing eye level. An open suitcase spills patterned clothes onto a Persian rug. A grey sofa with crumpled blankets stands on the left, and a low coffee table holds a laptop, pizza boxes, drink cans and keys. A television stand and a floor lamp are at the back. Warm lamp light mixed with cool window light, no people."
   },
   {
     "name": "industrial_warehouse_logistics",
-    "prompt": "**System Role:** Safety Systems Validator. **Scene:** A dilapidated, high-traffic logistics hub. **Atmosphere:** Hazardous and degraded. **Details:** The concrete floor is not just scuffed but pitted with potholes (1cm deep) that destabilize caster wheels. A puddle of hydraulic fluid creates a zero-friction zone. The cardboard boxes on shelves are crushed, torn, and have peeling barcodes that are essentially unreadable. **Lighting:** High-bay lights with significant glare on the wet floor spots."
+    "prompt": "An industrial warehouse aisle seen from standing eye level. Tall blue and orange pallet racking on both sides holds cardboard boxes, some crushed or torn. Yellow safety lines are painted on a scuffed polished concrete floor with a small puddle. A yellow pallet jack stands on the right and a loaded wooden pallet at the back. Bright high-bay ceiling lights."
   },
   {
     "name": "electronic_assembly_line_pcb",
-    "prompt": "**System Role:** Micro-Precision QC. **Scene:** A defective electronics rework station. **Atmosphere:** High-stress precision failure. **Details:** The green PCB is covered in flux residue (sticky). The 0402 resistors are spilled and lying upside down (black side up, white text hidden). The soldering iron tip is severely oxidized and black. A rogue wire clipping bridges two critical pads—a short circuit hazard waiting to be detected. **Lighting:** Intense specular reflection from the solder mask, blinding standard RGB cameras."
+    "prompt": "An electronics rework bench seen from a seated worker's eye level. A green circuit board is clamped in a holder in the centre of a blue antistatic mat, beside a soldering station, tweezers, a magnifier lamp and trays of tiny components. Drawers of parts and an oscilloscope stand on a shelf at the back. White wall, bright task lighting."
   },
   {
     "name": "data_center_wire_maintenance",
-    "prompt": "**System Role:** DLO Simulation Lead. **Scene:** A 'Spaghetti Cable' disaster zone in a server rack. **Atmosphere:** Maintenance impossibility. **Details:** Hundreds of CAT6 cables are effectively knotted into a rigid, impenetrable mass blocking airflow. The target cable (Blue) is woven *behind* three other taut cables (Red, Yellow, Black), requiring non-linear extraction logic. The connector tab is broken off. **Lighting:** Pitch blackness, illuminated only by blinking green status LEDs (dynamic noise)."
+    "prompt": "A data centre aisle seen from standing eye level. Black server racks line both sides. The nearest rack on the left has its door open, showing a dense tangle of blue, red, yellow and black network cables hanging in front of the switches. A small tool cart with a laptop stands in the aisle. Raised white tile floor, green status lights, cool ceiling light."
   },
   {
     "name": "automotive_assembly_robotic_cell",
-    "prompt": "**System Role:** Industrial Safety Officer. **Scene:** An active welding cell mid-malfunction. **Atmosphere:** Dangerous and chaotic. **Details:** The car chassis is misaligned by 5 degrees on the jig. Splatter from previous welds covers the optical sensors. A hydraulic hose has burst, spraying dark fluid across the yellow safety cage. The robotic arms are frozen in a near-collision state. **Lighting:** Stroboscopic welding arcs occurring at 20Hz, creating rolling shutter artifacts on cameras."
+    "prompt": "An automotive welding cell with the power off, seen from standing eye level. Two orange six-axis robot arms stand on either side of a bare steel car body frame on a jig. Yellow safety fencing surrounds the cell, with a control cabinet at the back right. Grey factory floor with weld marks and cable trays, bright white overhead light strips, no people."
   },
   {
     "name": "hotel_reception_concierge",
-    "prompt": "**System Role:** Social Interaction Designer. **Scene:** A grand hotel lobby during a crisis evacuation drill. **Atmosphere:** Kinetic and confusing. **Details:** The highly reflective marble floor creates perfect 'phantom' obstacles via reflection. Luggage carts are overturned. 'Ghost' pedestrians are moving erratically and fast (1.5m/s), violating all social force models. **Lighting:** Emergency strobe lights activated, washing out color consistency."
+    "prompt": "A grand hotel lobby seen from standing eye level. A long dark wood reception desk with brass lamps stands at the back. A brass luggage cart loaded with suitcases is on the right, and two velvet armchairs around a small table are on the left. Polished marble floor with reflections, tall columns, warm chandelier light, no people."
   },
   {
     "name": "restaurant_dining_service",
-    "prompt": "**System Role:** Navigation Planner. **Scene:** A claustrophobic fine-dining layout. **Atmosphere:** Worst-case traversability. **Details:** The gap between chairs is exactly 45cm (robot width: 50cm). Tablecloths hang low, obscuring chair legs (hidden obstacles). Tables are covered in purely transparent crystal glasses and mirrors—an absolute nightmare for LiDAR and Depth sensors. **Lighting:** Candlelight only (0.5 lux), pushing ISO capabilities to the limit."
+    "prompt": "A crowded restaurant dining room before opening, seen from standing eye level. Round tables with white tablecloths, wine glasses and plates stand close together, with wooden chairs pulled out at odd angles leaving a narrow path through the middle. Brick wall on the left, a bar with bottles at the back. Dim warm light, no people."
   },
   {
     "name": "hospital_corridor_medic",
-    "prompt": "**System Role:** Emergency Logistics Planner. **Scene:** A hospital corridor during a 'Code Blue'. **Atmosphere:** Maximum urgency and obstruction. **Details:** The floor is strewn with discarded medical gloves and saline puddles (slip hazards). A gurney has been left diagonally across the path, blocking 80% of the width. Hanging IV lines dangle at head-height, invisible to ground LiDAR. **Lighting:** harsh, sterile white, but with significant glare on the wet floor."
+    "prompt": "A hospital corridor seen from standing eye level. An empty gurney stands diagonally across part of the way, with a red crash cart and an IV pole beside the right wall. White walls with a blue wayfinding stripe and handrails, closed wooden doors on both sides, glossy pale vinyl floor, bright even ceiling light, no people."
   },
   {
     "name": "retail_supermarket_shelves",
-    "prompt": "**System Role:** Inventory Audit Specialist. **Scene:** A grocery aisle after an earthquake simulation. **Atmosphere:** Structural entropy. **Details:** Glass jars of pasta sauce have fallen and shattered—red liquid and broken glass cover the floor. Cereal boxes are crushed. The shelves themselves are warped and leaning. Price tags are ripped or fallen. **Lighting:** Flickering overhead tube, simulating a failing ballast."
+    "prompt": "A supermarket cereal aisle seen from standing eye level. Shelves on both sides are full of colourful boxes, with several clear gaps where products are missing. Price tags run along the shelf edges. A shopping trolley stands on the right, and a few fallen boxes lie on the glossy white floor. Bright even ceiling light, no people."
   },
   {
     "name": "city_sidewalk_delivery",
-    "prompt": "**System Role:** Urban Autonomy Lead. **Scene:** A city sidewalk during a heavy rainstorm aftermath. **Atmosphere:** Wet, reflective, and deceptive. **Details:** Large puddles reflect the sky, appearing as 'holes' to stereo cameras. Wet leaves cover the path, hiding the curb edge. A scooter is parked horizontally across the path. Manhole covers are slick metal. **Lighting:** Overcast, but with high-glare reflections from wet surfaces."
+    "prompt": "A city sidewalk after rain, seen from one metre high. Cracked concrete paving with puddles and wet leaves runs ahead between brick shopfronts on the left and parked cars on the right. A red fire hydrant, a grey parking meter and a parked kick scooter stand along the kerb. Overcast daylight, no people."
   },
   {
     "name": "construction_site_inspection",
-    "prompt": "**System Role:** Quadruped Locomotion Expert. **Scene:** A 'Torture Test' construction ground. **Atmosphere:** Mechanically hostile. **Details:** Deep sticky clay mud (sinkage >5cm). Hidden loose rebar spikes buried just below the sand surface (impaling hazard). Unstable stacks of bricks that will collapse if touched. Sharp metal scrap everywhere. **Lighting:** Blind blinding sun glare off a sheet of galvanized steel."
+    "prompt": "The inside of an unfinished concrete building on a construction site, seen from half a metre high. The ground is mud, gravel and sand. Broken wooden pallets, piles of red bricks and orange-capped rebar lie around, with metal scaffolding on the right and concrete columns at the back. Daylight enters from the open sides, no people."
   },
   {
     "name": "disaster_rubble_search",
-    "prompt": "**System Role:** USAR Robotics Lead. **Scene:** A text book 'pancake collapse' reinforced concrete structure. **Atmosphere:** Claustrophobic and toxic. **Details:** Narrow void spaces (<40cm) lined with sharp, rusted rebar mesh. Pulverized drywall dust hangs in the air, scattering all active depth sensors (LiDAR bloom). **Lighting:** Total darkness, requiring the robot's onboard floodlight which reflects off the dust."
+    "prompt": "The inside of a collapsed concrete building, seen from half a metre high. Broken slabs lean at steep angles over a low passage leading ahead. Twisted rebar, shattered bricks, a crushed metal cabinet and dust cover the ground. A shaft of late daylight enters from an opening at the back, no people."
   },
   {
     "name": "agricultural_field_crop",
-    "prompt": "**System Role:** Ag-Bot Perception Lead. **Scene:** A cornfield devastated by wind damage (lodging). **Atmosphere:** Tangled biological chaos. **Details:** The corn stalks are not upright; they are bent at 45-degree angles, creating an impenetrable web. Weeds match the crop color perfectly (Green-on-Green segmentation challenge). **Lighting:** Dappled sunlight through the canopy, creating high-frequency shadow noise."
+    "prompt": "A path between two rows of green corn plants about 1.5 metres high, seen from one metre high. Some stalks are bent over the path by wind. The path is brown soil with scattered weeds and dry leaves. Dense plants on both sides close off the view, bright midday light."
   },
   {
     "name": "humanoid_workshop_tool_use",

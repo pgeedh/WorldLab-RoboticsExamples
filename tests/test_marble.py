@@ -1,6 +1,8 @@
 import json
 from types import SimpleNamespace
 
+import pytest
+
 import archive_marble
 import check_links
 
@@ -36,3 +38,19 @@ def test_archive_saves_files_without_sending_the_key_to_the_cdn(tmp_path, monkey
     assert (tmp_path / "w/collider.glb").read_bytes() == b"data"
     assert json.loads((tmp_path / "w/world.json").read_text()) == world
     assert [c for c in calls if "cdn" in c[0]] == [("https://cdn.example/c.glb", False), ("https://cdn.example/s.spz", False)]
+
+
+def test_one_dead_link_does_not_stop_the_other_files(tmp_path, monkeypatch):
+    world = {"assets": {"thumbnail_url": "https://cdn.example/dead.jpg", "mesh": {"collider_mesh_url": "https://cdn.example/c.glb"}}}
+
+    def download(url, target):
+        if "dead" in url:
+            raise archive_marble.requests.HTTPError("404")
+        target.write_bytes(b"data")
+
+    record = SimpleNamespace(raise_for_status=lambda: None, json=lambda: world)
+    monkeypatch.setattr(archive_marble.requests, "get", lambda *a, **k: record)
+    monkeypatch.setattr(archive_marble, "download", download)
+    with pytest.raises(OSError, match="thumbnail"):
+        archive_marble.archive("w", ID, "secret", tmp_path, False)
+    assert (tmp_path / "w/collider.glb").exists()

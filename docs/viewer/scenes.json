@@ -120,6 +120,86 @@
     }
   },
   {
+    "name": "domestic_kitchen_robotics",
+    "title": "Domestic kitchen robotics",
+    "file": "scenes/domestic_kitchen_robotics.spz",
+    "source": "atlas",
+    "credit": "Made with World Labs Atlas.",
+    "camera": {
+      "position": [
+        0.0,
+        1.3352770805358887,
+        0.0
+      ],
+      "quaternion": [
+        -0.14208683856052778,
+        -0.0003132425789158571,
+        -0.0021822126176774793,
+        0.9898517414921552
+      ]
+    }
+  },
+  {
+    "name": "cluttered_bedroom_manipulation",
+    "title": "Cluttered bedroom manipulation",
+    "file": "scenes/cluttered_bedroom_manipulation.spz",
+    "source": "atlas",
+    "credit": "Made with World Labs Atlas.",
+    "camera": {
+      "position": [
+        0.0,
+        1.1946362257003784,
+        0.0
+      ],
+      "quaternion": [
+        -0.1477105953049922,
+        0.00015315816669762253,
+        0.0010255054848508076,
+        0.9890300829174618
+      ]
+    }
+  },
+  {
+    "name": "messy_airbnb_living_room",
+    "title": "Messy airbnb living room",
+    "file": "scenes/messy_airbnb_living_room.spz",
+    "source": "atlas",
+    "credit": "Made with World Labs Atlas.",
+    "camera": {
+      "position": [
+        0.0,
+        0.8274889588356018,
+        0.0
+      ],
+      "quaternion": [
+        -0.047562602089232055,
+        -0.00013075461602866413,
+        -0.0027459839130762817,
+        0.9988644759716309
+      ]
+    }
+  },
+  {
+    "name": "electronic_assembly_line_pcb",
+    "title": "Electronic assembly line PCB",
+    "file": "scenes/electronic_assembly_line_pcb.spz",
+    "source": "atlas",
+    "credit": "Made with World Labs Atlas.",
+    "camera": {
+      "position": [
+        0.0,
+        0.8622061014175415,
+        0.0
+      ],
+      "quaternion": [
+        -0.09213788092045218,
+        9.771117037007764e-05,
+        0.0010559768888336685,
+        0.9957456935708162
+      ]
+    }
+  },
+  {
     "name": "worldlabs_example_kitchen",
     "title": "Rustic kitchen (World Labs example)",
     "file": "https://wlt-ai-cdn.art/example_exports/rustic_kitchen_with_natural_light/rustic_kitchen_with_natural_light_500k.spz",

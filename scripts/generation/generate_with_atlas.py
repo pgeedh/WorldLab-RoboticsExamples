@@ -17,6 +17,7 @@ they are submitted, so running a stage again resumes it without paying twice;
 --fresh starts over.
 """
 import argparse
+import fcntl
 import json
 import os
 import sys
@@ -33,6 +34,10 @@ GRID = [1280, 720]
 RETRY = {429, 500, 503, 504}
 
 
+class Rejected(SystemExit):
+    """Atlas refused the request, so nothing ran and nothing was charged."""
+
+
 class Atlas:
     def __init__(self, key, folder, session=None, sleep=time.sleep):
         self.key, self.folder, self.sleep = key, folder, sleep
@@ -42,7 +47,14 @@ class Atlas:
 
     def save(self):
         self.folder.mkdir(parents=True, exist_ok=True)
-        self.state_path.write_text(json.dumps(self.state, indent=2))
+        partial = self.state_path.with_suffix(".tmp")
+        partial.write_text(json.dumps(self.state, indent=2))
+        partial.replace(self.state_path)
+
+    def forget(self, *steps):
+        for step in steps:
+            self.state.pop(step, None)
+        self.save()
 
     def call(self, method, path, body=None, headers=None):
         for attempt in range(6):
@@ -55,7 +67,7 @@ class Atlas:
                 response = None
             if response is not None and response.status_code not in RETRY:
                 if not response.ok:
-                    raise SystemExit(f"Atlas answered HTTP {response.status_code}: {response.text[:500]}")
+                    raise Rejected(f"Atlas answered HTTP {response.status_code}: {response.text[:500]}")
                 return response.json()
             wait = response.headers.get("Retry-After", "") if response is not None else ""
             self.sleep(float(wait) if wait.isdigit() else 2 ** attempt)
@@ -71,7 +83,11 @@ class Atlas:
             entry = self.state[step] = {"task": task, "key": str(uuid.uuid4()), "request": request}
             self.save()
         if "id" not in entry:
-            entry["id"] = self.call("POST", f"/tasks:{task}", request, {"Idempotency-Key": entry["key"]})["id"]
+            try:
+                entry["id"] = self.call("POST", f"/tasks:{task}", request, {"Idempotency-Key": entry["key"]})["id"]
+            except Rejected:
+                self.forget(step)
+                raise
             self.save()
         print(f"{step}: {task} {entry['id']}")
         while True:
@@ -80,8 +96,7 @@ class Atlas:
                 break
             self.sleep(3)
         if operation.get("error"):
-            del self.state[step]  # the next run submits it again
-            self.save()
+            self.forget(step)  # the next run submits it again
             raise SystemExit(f"{task} failed: {operation['error'].get('message')}")
         return operation["response"]
 
@@ -158,7 +173,14 @@ def views(atlas, prompt, seed):
     for i, frame in enumerate(made["frames"], 1):
         atlas.download(frame["imageAsset"], f"view_{i:02}.jpg")
     frames = [by_id(f) for f in [first, *made["frames"]]]
-    (atlas.folder / "frames.json").write_text(json.dumps(frames, indent=2))
+    path, text = atlas.folder / "frames.json", json.dumps(frames, indent=2)
+    if path.exists() and path.read_text() != text:
+        # Splats and meshes made from the old views no longer match these cameras.
+        for pattern in ("splats_*", "mesh_*", "boxes_*"):
+            for old in atlas.folder.glob(pattern):
+                old.unlink()
+        atlas.forget("splats_draft", "mesh_draft", "splats_refined", "mesh_refined")
+    path.write_text(text)
     print(f"\nLook at the view_* images in {atlas.folder}. To drop one that disagrees with\n"
           "the others, pass its number to the next stage, for example: --drop 3 5")
 
@@ -196,10 +218,18 @@ def main():
     if not key:
         sys.exit("Set ATLAS_API_KEY (from https://atlas.worldlabs.ai/developers).")
 
-    atlas = Atlas(key, ROOT / "worlds" / "atlas" / args.scenario)
+    folder = ROOT / "worlds" / "atlas" / args.scenario
+    folder.mkdir(parents=True, exist_ok=True)
+    lock = open(folder / ".lock", "w")  # held until the script exits
+    try:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except BlockingIOError:
+        sys.exit(f"Another run is already working on {args.scenario}. Wait for it to finish.")
+
+    atlas = Atlas(key, folder)
     if args.fresh:
-        first_stage = {"image", "pose", "views"}
-        atlas.state = {k: v for k, v in atlas.state.items() if (k in first_stage) != (args.stage == "views")}
+        name = "refined" if args.refine else "draft"
+        atlas.forget(*(["image", "pose", "views"] if args.stage == "views" else [f"splats_{name}", f"mesh_{name}"]))
     if args.stage == "views":
         views(atlas, scenarios[args.scenario], args.seed)
     else:

@@ -100,18 +100,18 @@ def numbers(values):
     return " ".join(f"{v:.5g}" for v in np.ravel(values))
 
 
-def write_scene(mesh, boxes, out, floor=True):
+def write_scene(mesh, boxes, out, floor=True, visual=True):
     out.mkdir(parents=True, exist_ok=True)
-    mesh = trimesh.Trimesh(mesh.vertices, mesh.faces, process=False)
-    mesh.export(out / "visual.obj", include_normals=False)
     root = ET.Element("mujoco", model=out.name)
-    ET.SubElement(root, "compiler", angle="radian")
-    asset = ET.SubElement(root, "asset")
-    ET.SubElement(asset, "mesh", name="visual", file="visual.obj", inertia="shell")
+    if visual:
+        mesh = trimesh.Trimesh(mesh.vertices, mesh.faces, process=False)
+        mesh.export(out / "visual.obj", include_normals=False)
+        ET.SubElement(ET.SubElement(root, "asset"), "mesh", name="visual", file="visual.obj", inertia="shell")
     world = ET.SubElement(root, "worldbody")
     ET.SubElement(world, "light", pos="0 0 3", dir="0 0 -1")
-    ET.SubElement(world, "geom", name="visual", type="mesh", mesh="visual", contype="0",
-                  conaffinity="0", group="2", rgba=".75 .75 .78 1")
+    if visual:
+        ET.SubElement(world, "geom", name="visual", type="mesh", mesh="visual", contype="0",
+                      conaffinity="0", group="2", rgba=".75 .75 .78 1")
     if floor:
         ET.SubElement(world, "geom", name="floor", type="plane", size="0 0 1", rgba=".5 .5 .5 0")
     count = 0
@@ -136,6 +136,7 @@ def main():
     parser.add_argument("--collider-boxes", type=Path, help="Atlas colliderBoxes GLB, used instead of the grid")
     parser.add_argument("--no-floor", action="store_true",
                         help="leave out the plane at z = 0 that covers holes in the mesh; use for sloped ground")
+    parser.add_argument("--collision-only", action="store_true", help="leave out the visual mesh, for a small file")
     args = parser.parse_args()
 
     meta = {}
@@ -153,7 +154,7 @@ def main():
     mesh.apply_translation([0, 0, -floor])
 
     boxes = atlas_boxes(args.collider_boxes, scale, axes, floor) if args.collider_boxes else grid_boxes(mesh, args.voxel)
-    count = write_scene(mesh, boxes, args.out, floor=not args.no_floor)
+    count = write_scene(mesh, boxes, args.out, floor=not args.no_floor, visual=not args.collision_only)
     print(f"{args.out / 'scene.xml'}: {count} collision boxes, size {np.ptp(mesh.bounds, axis=0).round(2)} m")
     ground = mesh.face_normals[:, 2] > 0.9
     below = mesh.area_faces[ground & (mesh.triangles_center[:, 2] < -args.voxel)].sum() / max(mesh.area_faces[ground].sum(), 1e-9)

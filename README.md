@@ -29,7 +29,7 @@
 | **Public scenes** | Marble links, which were private | A [3D viewer](docs/PUBLIC_VIEWER.md) hosted from this repository, open to anyone |
 | **Your Marble worlds** | Online until January 8, 2027 | [Saved to your computer](docs/MARBLE_SHUTDOWN.md) with one script |
 
-The 15 scenarios and the robot tasks carry over from Version 1, and [six new scenes](#-new-in-version-2-made-with-atlas) are ready to explore in 3D.
+The 15 scenarios and the robot tasks carry over from Version 1, and [six new ones](#-new-in-version-2-made-with-atlas) join them. Ten scenes are ready to explore in 3D so far.
 
 ## 📖 About
 
@@ -40,17 +40,19 @@ prompt ──► Atlas: image, posed views, splats, mesh ──► MuJoCo scene 
            generate_with_atlas.py                      build_mujoco_scene.py   run_mjwarp.py
 ```
 
+The AMD step follows [AMD's own guide](docs/AMD_ROCM.md) and has not been tested on AMD hardware yet.
+
 AMD [completed its acquisition of World Labs](https://newsroom.amd.com/news/amd-completes-acquisition-world-labs/) in November 2026, so both ends of this pipeline now come from the same company. This is an independent project, not affiliated with or endorsed by AMD or World Labs.
 
 ## 📸 Visual Catalog & High-Fidelity Prompts
-Each blueprint below targets a specific robotics vision or interaction task. The prompts are excerpts; the generation script uses the full versions in [`prompts/scenarios.json`](prompts/scenarios.json).
+Each blueprint below targets a specific robotics vision or interaction task. The prompts are in [`prompts/scenarios.json`](prompts/scenarios.json).
 
 > [!NOTE]
-> The scenes below the first section are from Version 1, made with Marble. Their 3D links are gone because those worlds were not public ([#1](https://github.com/pgeedh/WorldLab-RoboticsExamples/issues/1)), and no Marble link will open after January 8, 2027. You can generate any of these scenes with Version 2: see [Quick Start](#-quick-start).
+> Scenes with an **Open in 3D** link were made with Atlas. The other images are from Version 1, made with Marble, and may differ from the prompts, which were rewritten for Atlas. The old Marble links are gone because those worlds were not public ([#1](https://github.com/pgeedh/WorldLab-RoboticsExamples/issues/1)), and no Marble link will open after January 8, 2027. You can generate any of these scenes with Version 2: see [Quick Start](#-quick-start).
 
 ### 🤖 New in Version 2: made with Atlas
 
-Six new places for robots to work, generated with [World Labs Atlas](https://atlas.worldlabs.ai) at draft quality and ready for [simulation on AMD GPUs](docs/AMD_ROCM.md). Each comes with a robot task in [`prompts/core_collection.json`](prompts/core_collection.json).
+Six new places for robots to work, generated with [World Labs Atlas](https://atlas.worldlabs.ai) at draft quality and ready to load in MuJoCo from [`worlds/mujoco/`](worlds/mujoco). Each comes with a robot task in [`prompts/core_collection.json`](prompts/core_collection.json).
 
 #### Workshop (Humanoid Tool Use)
 > **Task**: Take the hammer from the pegboard and put it in the open drawer of the red tool cabinet.
@@ -91,84 +93,87 @@ Six new places for robots to work, generated with [World Labs Atlas](https://atl
 ### 🏠 Domestic & Residential
 
 #### Domestic Kitchen (Robotics Training)
-> **Prompt**: "A hyper-realistic, robot-centric digital twin of a modern domestic kitchen. Captured from a 1.2m height (robot eye level). Key interaction zones include a granite island with specific grasping targets..."
+> **Prompt**: "A modern domestic kitchen seen from robot eye level, 1.2 metres high. A granite island in the centre holds a white ceramic mug, a clear glass bowl, a stack of plates and a wooden cutting board with a tomato. Oak cabinets and a steel sink line the back wall, a fridge stands on the right. Pale tile floor with a small spill near the island. Soft morning light from a window on the left."
 
 ![Domestic Kitchen](worlds/api_renders/domestic_kitchen_robotics_thumbnail.jpg)
-👉 **[Explore a similar public kitchen in 3D](https://marble.worldlabs.ai/world/dd1ffaee-f8d5-4632-870e-c37e40d44237)** (by XR_Bootcamp; opens until January 8, 2027)
+👉 **[Open in 3D](https://pgeedh.github.io/WorldLab-RoboticsExamples/viewer/?scene=domestic_kitchen_robotics)**
 
 #### Cluttered Bedroom (Manipulation)
-> **Prompt**: "A physically simulated messy bedroom for high-complexity manipulation training... A tangled pile of laundry (red t-shirt, blue jeans, white socks) rests on an unmade bed..."
+> **Prompt**: "A small messy bedroom seen from standing eye level. An unmade bed on the left is covered by a tangled pile of laundry with a red t-shirt, blue jeans and white socks. A wooden desk with books and an open drawer stands at the back, and a woven laundry hamper on the right. Magazines and small toy bricks lie on the hardwood floor. Low sunlight through half-open curtains."
 
 ![Cluttered Bedroom](worlds/api_renders/cluttered_bedroom_manipulation_thumbnail.jpg)
+👉 **[Open in 3D](https://pgeedh.github.io/WorldLab-RoboticsExamples/viewer/?scene=cluttered_bedroom_manipulation)**
 
 #### Messy Airbnb (Housekeeping)
-> **Prompt**: "A 'lived-in' living room state for housekeeping robots. An open suitcase sits on a rug, spilling patterned clothing... The scene tests the robot's ability to distinguish between 'trash' and 'personal items'..."
+> **Prompt**: "A lived-in holiday rental living room seen from standing eye level. An open suitcase spills patterned clothes onto a Persian rug. A grey sofa with crumpled blankets stands on the left, and a low coffee table holds a laptop, pizza boxes, drink cans and keys. A television stand and a floor lamp are at the back. Warm lamp light mixed with cool window light, no people."
 
 ![Messy Airbnb](worlds/api_renders/messy_airbnb_living_room_thumbnail.jpg)
+👉 **[Open in 3D](https://pgeedh.github.io/WorldLab-RoboticsExamples/viewer/?scene=messy_airbnb_living_room)**
 
 ### 🏭 Industrial & Logistics
 
 #### Industrial Warehouse (Navigation)
-> **Prompt**: "A precision-mapped industrial warehouse aisle. High-contrast yellow safety lines painted on polished concrete floors. Metal racking units... Fiducial markers (QR codes) visible on shelf edges..."
+> **Prompt**: "An industrial warehouse aisle seen from standing eye level. Tall blue and orange pallet racking on both sides holds cardboard boxes, some crushed or torn. Yellow safety lines are painted on a scuffed polished concrete floor with a small puddle. A yellow pallet jack stands on the right and a loaded wooden pallet at the back. Bright high-bay ceiling lights."
 
 ![Industrial Warehouse](worlds/api_renders/industrial_warehouse_logistics_thumbnail.jpg)
 
 #### PCB Assembly Line (Fine Motor)
-> **Prompt**: "Macro-photography view of an electronics assembly workbench. A green PCB (Printed Circuit Board) is clamped in a holder... Nearby components: a tray of tiny 0402 resistors..."
+> **Prompt**: "An electronics rework bench seen from a seated worker's eye level. A green circuit board is clamped in a holder in the centre of a blue antistatic mat, beside a soldering station, tweezers, a magnifier lamp and trays of tiny components. Drawers of parts and an oscilloscope stand on a shelf at the back. White wall, bright task lighting."
 
 ![PCB Assembly](worlds/api_renders/electronic_assembly_line_pcb_thumbnail.jpg)
+👉 **[Open in 3D](https://pgeedh.github.io/WorldLab-RoboticsExamples/viewer/?scene=electronic_assembly_line_pcb)**
 
 #### Data Center (Cable Maintenance)
-> **Prompt**: "**System Role:** Senior Simulation Engineer specializing in Deformable Linear Objects (DLOs)... **Objective:** Generate a high-fidelity 3D simulation environment for 'Data Center Cable Remediation'..."
+> **Prompt**: "A data centre aisle seen from standing eye level. Black server racks line both sides. The nearest rack on the left has its door open, showing a dense tangle of blue, red, yellow and black network cables hanging in front of the switches. A small tool cart with a laptop stands in the aisle. Raised white tile floor, green status lights, cool ceiling light."
 
 ![Data Center](worlds/api_renders/data_center_wire_maintenance_thumbnail.jpg)
 
 #### Automotive Robotic Cell (Welding)
-> **Prompt**: "A Next-Gen Automotive Welding Station. Two high-fidelity 6-DOF orange robotic arms (Glossy industrial paint) positioned for spot welding... Bright, clinical overhead LED strips (6500K) combined with intense localized blue-white welding arc light..."
+> **Prompt**: "An automotive welding cell with the power off, seen from standing eye level. Two orange six-axis robot arms stand on either side of a bare steel car body frame on a jig. Yellow safety fencing surrounds the cell, with a control cabinet at the back right. Grey factory floor with weld marks and cable trays, bright white overhead light strips, no people."
 
 ![Automotive Cell](worlds/api_renders/automotive_assembly_robotic_cell_thumbnail.jpg)
 
 ### 🏥 Service & Commercial
 
 #### Hotel Reception (Concierge)
-> **Prompt**: "A 5-star hotel lobby designed for social navigation. Polished marble floors reflecting the environment... The space is populated with 'ghost' proxies of people... Luggage carts with brass railings..."
+> **Prompt**: "A grand hotel lobby seen from standing eye level. A long dark wood reception desk with brass lamps stands at the back. A brass luggage cart loaded with suitcases is on the right, and two velvet armchairs around a small table are on the left. Polished marble floor with reflections, tall columns, warm chandelier light, no people."
 
 ![Hotel Reception](worlds/api_renders/hotel_reception_concierge_thumbnail.jpg)
 
 #### Restaurant Dining (Crowded Nav)
-> **Prompt**: "A dense restaurant dining floor layout. Round tables covered in white cloth... Chairs are pulled out at irregular angles, narrowing the navigation path to <60cm. Ambient lighting is dim/moody..."
+> **Prompt**: "A crowded restaurant dining room before opening, seen from standing eye level. Round tables with white tablecloths, wine glasses and plates stand close together, with wooden chairs pulled out at odd angles leaving a narrow path through the middle. Brick wall on the left, a bar with bottles at the back. Dim warm light, no people."
 
 ![Restaurant Dining](worlds/api_renders/restaurant_dining_service_thumbnail.jpg)
 
 #### Hospital Corridor (Delivery)
-> **Prompt**: "A sterile, bright hospital corridor. High-gloss vinyl flooring. Walls are white with color-coded wayfinding strips. Obstacles include a crash cart... Lighting is clinical fluorescent..."
+> **Prompt**: "A hospital corridor seen from standing eye level. An empty gurney stands diagonally across part of the way, with a red crash cart and an IV pole beside the right wall. White walls with a blue wayfinding stripe and handrails, closed wooden doors on both sides, glossy pale vinyl floor, bright even ceiling light, no people."
 
 ![Hospital Corridor](worlds/api_renders/hospital_corridor_medic_thumbnail.jpg)
 
 #### Supermarket Shelves (Inventory)
-> **Prompt**: "A planogram-compliant supermarket aisle. Shelves are fully stocked with colorful cereal boxes... Several items are intentionally missing (out-of-stock) to test gap detection. Price tags on the shelf edge are legible..."
+> **Prompt**: "A supermarket cereal aisle seen from standing eye level. Shelves on both sides are full of colourful boxes, with several clear gaps where products are missing. Price tags run along the shelf edges. A shopping trolley stands on the right, and a few fallen boxes lie on the glossy white floor. Bright even ceiling light, no people."
 
 ![Supermarket](worlds/api_renders/retail_supermarket_shelves_thumbnail.jpg)
 
 ### 🚧 Outdoor & Unstructured
 
 #### City Sidewalk (Delivery Rover)
-> **Prompt**: "First-person view from a delivery rover on a city sidewalk. Paved concrete slabs with cracks and chewing gum stains. A fire hydrant (red) and a parking meter (gray) act as static obstacles..."
+> **Prompt**: "A city sidewalk after rain, seen from one metre high. Cracked concrete paving with puddles and wet leaves runs ahead between brick shopfronts on the left and parked cars on the right. A red fire hydrant, a grey parking meter and a parked kick scooter stand along the kerb. Overcast daylight, no people."
 
 ![City Sidewalk](worlds/api_renders/city_sidewalk_delivery_thumbnail.jpg)
 
 #### Construction Site (Quadruped Locomotion)
-> **Prompt**: "An active, high-density construction zone... Chaotic mix of deep mud, loose gravel (grain size 2-5cm), and compacted sand. Obstacles: Scattered wooden pallets (broken), irregular piles of red bricks, and protruding bright orange safety rebar..."
+> **Prompt**: "The inside of an unfinished concrete building on a construction site, seen from half a metre high. The ground is mud, gravel and sand. Broken wooden pallets, piles of red bricks and orange-capped rebar lie around, with metal scaffolding on the right and concrete columns at the back. Daylight enters from the open sides, no people."
 
 ![Construction Site](worlds/api_renders/construction_site_inspection_thumbnail.jpg)
 
 #### Disaster Zone (Search & Rescue)
-> **Prompt**: "A simulated post-earthquake rubble pile. Broken slabs of concrete, twisted rebar, and shattered glass... Atmospheric dust/haze reduces visibility to 80%. Lighting is low-angle, simulating dusk..."
+> **Prompt**: "The inside of a collapsed concrete building, seen from half a metre high. Broken slabs lean at steep angles over a low passage leading ahead. Twisted rebar, shattered bricks, a crushed metal cabinet and dust cover the ground. A shaft of late daylight enters from an opening at the back, no people."
 
 ![Disaster Zone](worlds/api_renders/disaster_rubble_search_thumbnail.jpg)
 
 #### Agricultural Field (Perception)
-> **Prompt**: "A robotic agriculture perception dataset. Parallel rows of green corn crops, approximately 1.5m high. The inter-row path is dirt with random weeds. Sunlight is directly overhead (noon)..."
+> **Prompt**: "A path between two rows of green corn plants about 1.5 metres high, seen from one metre high. Some stalks are bent over the path by wind. The path is brown soil with scattered weeds and dry leaves. Dense plants on both sides close off the view, bright midday light."
 
 ![Agricultural Field](worlds/api_renders/agricultural_field_crop_thumbnail.jpg)
 
@@ -183,6 +188,7 @@ Six new places for robots to work, generated with [World Labs Atlas](https://atl
 | [`scripts/generation/generate_with_atlas.py`](scripts/generation/generate_with_atlas.py) | Prompt to splats, mesh and collision boxes |
 | [`scripts/sim/build_mujoco_scene.py`](scripts/sim/build_mujoco_scene.py) | World Labs GLB to a MuJoCo scene with working collision |
 | [`scripts/sim/run_mjwarp.py`](scripts/sim/run_mjwarp.py) | Many copies of a scene at once with MuJoCo Warp |
+| [`worlds/mujoco/`](worlds/mujoco) | Ready-made MuJoCo scenes for the Atlas worlds |
 | [`docs/viewer/`](docs/viewer/index.html) | Public 3D viewer for the scenes |
 | [`scripts/publish_scenes.py`](scripts/publish_scenes.py) | Adds your worlds to the viewer and the README |
 | [`scripts/archive_marble.py`](scripts/archive_marble.py) | Saves Marble worlds before the shutdown |
@@ -199,8 +205,9 @@ python3 -m pip install -r requirements.txt
 This uses an example mesh that World Labs publishes:
 
 ```bash
-curl -LO https://wlt-ai-cdn.art/example_exports/rustic_kitchen_with_natural_light/rustic_kitchen_with_natural_light_collider.glb
-python3 scripts/sim/build_mujoco_scene.py rustic_kitchen_with_natural_light_collider.glb \
+mkdir -p worlds/sim
+curl -L --output-dir worlds/sim -O https://wlt-ai-cdn.art/example_exports/rustic_kitchen_with_natural_light/rustic_kitchen_with_natural_light_collider.glb
+python3 scripts/sim/build_mujoco_scene.py worlds/sim/rustic_kitchen_with_natural_light_collider.glb \
   --source marble-api --out worlds/sim/kitchen
 python3 scripts/sim/run_mjwarp.py worlds/sim/kitchen/scene.xml --worlds 4
 ```

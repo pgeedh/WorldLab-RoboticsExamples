@@ -10,30 +10,47 @@
 
 MuJoCo and Isaac Sim use +Z as up. `build_mujoco_scene.py` handles the axes through `--source`.
 
+## Ready-made scenes
+
+[`worlds/mujoco/`](../worlds/mujoco) has ready-made MuJoCo scenes for nine Atlas worlds, with collision only to keep the files small. No key or conversion is needed:
+
+```bash
+python3 scripts/sim/run_mjwarp.py worlds/mujoco/laundromat_cloth_folding/scene.xml --worlds 4
+```
+
+To look at one, run `python3 -m mujoco.viewer --mjcf=worlds/mujoco/laundromat_cloth_folding/scene.xml` and press `3` to show the collision boxes. For the realistic look, open the same scene in the [3D viewer](PUBLIC_VIEWER.md).
+
 ## MuJoCo
 
 MuJoCo cannot load GLB files. It also replaces every colliding mesh with its convex hull, so a room becomes one solid block. The converter keeps the mesh for looks and builds collision from boxes:
 
 ```bash
+# No key needed: the example mesh from the Quick Start
+python3 scripts/sim/build_mujoco_scene.py worlds/sim/rustic_kitchen_with_natural_light_collider.glb \
+  --source marble-api --out worlds/sim/kitchen
+
 # Marble, with the record saved by archive_marble.py
 python3 scripts/sim/build_mujoco_scene.py worlds/archive/hospital_corridor_medic/collider.glb \
   --source marble-api --world-json worlds/archive/hospital_corridor_medic/world.json --out worlds/sim/hospital
 
 # Atlas, with the collision boxes it returns
-python3 scripts/sim/build_mujoco_scene.py mesh.glb --source atlas --collider-boxes boxes.glb --out worlds/sim/kitchen
+python3 scripts/sim/build_mujoco_scene.py worlds/atlas/domestic_kitchen_robotics/mesh_draft.glb --source atlas \
+  --collider-boxes worlds/atlas/domestic_kitchen_robotics/boxes_draft.glb --out worlds/sim/domestic_kitchen
 ```
 
 - **Precision:** without Atlas boxes, collision is a grid of 10 cm cells, so surfaces can sit up to 10 cm proud of the mesh. That suits navigation. For grasping, use a smaller `--voxel` and add the objects you want to pick up as separate bodies.
 - **Holes:** generated meshes are not watertight. A floor plane at z = 0 stops robots falling through; use `--no-floor` for sloped ground.
 - **Scale:** if you have no record, check the printed size and correct it with `--scale`.
 
-Add a robot by including both files in one scene:
+Add a robot in Python. Attaching keeps its own mesh folder and angle units, which `<include>` does not:
 
-```xml
-<mujoco>
-  <include file="scene.xml"/>
-  <include file="robot.xml"/>
-</mujoco>
+```python
+import mujoco
+
+scene = mujoco.MjSpec.from_file("worlds/mujoco/laundromat_cloth_folding/scene.xml")
+robot = mujoco.MjSpec.from_file("robot.xml")
+scene.attach(robot, prefix="robot_", frame=scene.worldbody.add_frame(pos=[0, 0, 0]))
+model = scene.compile()
 ```
 
 To run many copies on a GPU, see [AMD_ROCM.md](AMD_ROCM.md).

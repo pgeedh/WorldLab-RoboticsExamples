@@ -64,9 +64,14 @@ def archive(name, world_id, key, out, records_only):
     folder.mkdir(parents=True, exist_ok=True)
     (folder / "world.json").write_text(json.dumps(world, indent=2))
     urls = asset_urls(world)
-    if not records_only:
-        for stem, url in urls.items():
+    failed = []
+    for stem, url in {} if records_only else urls.items():
+        try:
             download(url, folder / (stem + (Path(urlparse(url).path).suffix or ".bin")))
+        except (requests.RequestException, OSError) as error:
+            failed.append(f"{stem} ({error})")
+    if failed:
+        raise OSError("could not save " + ", ".join(failed) + "; run again to retry")
     return sorted(urls)
 
 

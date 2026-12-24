@@ -111,3 +111,53 @@ def test_cameras_face_all_ways_from_separate_nearby_positions():
     np.testing.assert_allclose(positions / 0.3, ahead, atol=1e-5)
     np.testing.assert_allclose(ahead.sum(0), 0, atol=1e-6)
     assert len(np.unique(positions.round(3), axis=0)) == 8
+
+
+def test_a_rejected_request_can_be_corrected(server, tmp_path):
+    atlas = client(server, tmp_path)
+    server.fail = [402]
+    with pytest.raises(SystemExit, match="402"):
+        atlas.run("image", "atlasTextToImage", {"prompt": "x"})
+    atlas.run("image", "atlasTextToImage", {"prompt": "y"})
+    assert [request for _, request in server.tasks] == [{"prompt": "y"}]
+
+
+def run_main(monkeypatch, server, root, *arguments):
+    monkeypatch.setattr(gen, "ROOT", root)
+    monkeypatch.setattr(gen.requests, "Session", lambda: server)
+    monkeypatch.setenv("ATLAS_API_KEY", "secret")
+    monkeypatch.setattr("sys.argv", ["generate", *arguments])
+    gen.main()
+
+
+def test_fresh_draft_keeps_the_paid_refined_run_until_the_views_change(server, tmp_path, monkeypatch):
+    (tmp_path / "prompts").mkdir()
+    (tmp_path / "prompts/scenarios.json").write_text('[{"name": "room", "prompt": "a room"}]')
+    go = lambda *a: run_main(monkeypatch, server, tmp_path, *a)
+    count = lambda: sum(task == "posedImages2Splats" for task, _ in server.tasks)
+    go("views", "room")
+    go("world", "room", "--refine")
+    go("world", "room")
+    go("world", "room", "--drop", "3", "--fresh")
+    assert count() == 3
+    go("world", "room", "--refine")
+    assert count() == 3
+    folder = tmp_path / "worlds/atlas/room"
+    go("views", "room")
+    assert (folder / "splats_refined.spz").exists()
+    (folder / "frames.json").write_text("[]")  # as if the views had been different
+    go("views", "room")
+    assert not list(folder.glob("splats_*"))
+
+
+def test_a_second_run_on_the_same_scene_is_refused(server, tmp_path, monkeypatch):
+    import fcntl
+    (tmp_path / "prompts").mkdir()
+    (tmp_path / "prompts/scenarios.json").write_text('[{"name": "room", "prompt": "a room"}]')
+    folder = tmp_path / "worlds/atlas/room"
+    folder.mkdir(parents=True)
+    with open(folder / ".lock", "w") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        with pytest.raises(SystemExit, match="Another run"):
+            run_main(monkeypatch, server, tmp_path, "views", "room")
+    assert not server.tasks
