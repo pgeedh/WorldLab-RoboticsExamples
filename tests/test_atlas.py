@@ -34,7 +34,7 @@ class FakeAtlas:
             task, request = self.tasks[int(path.split("_")[1].split(":")[0])]
             return Reply({"done": True, "error": None, "response": self.respond(task, request)})
         asset = path.split("/")[2].split(":")[0]
-        return Reply({"readUrl": f"https://signed.example/{asset}.{'exr' if 'depth' in asset else 'bin'}?sig=1"})
+        return Reply({"readUrl": f"https://signed.example/{asset}?sig=1"})
 
     def respond(self, task, request):
         frame = lambda i, camera: {"imageAsset": {"assetId": f"image{i}"}, "camera": camera,
@@ -83,6 +83,8 @@ def test_both_stages_and_resuming_without_paying_twice(server, tmp_path):
         gen.world(client(server, tmp_path), refine=False, drop={2})
     assert [t for t, _ in server.tasks] == ["atlasTextToImage", "images2PosedRGBD", "atlasGenerate",
                                             "posedImages2Splats", "splats2Mesh"]
+    saved = {p.name for p in (tmp_path / "scene").iterdir()}
+    assert {"view_00.jpg", "view_08.jpg", "depth_00.exr", "splats_draft.spz", "mesh_draft.glb", "boxes_draft.glb"} <= saved
     sent = server.tasks[3][1]
     assert [f["imageAsset"]["assetId"] for f in sent["posedFrames"]] == [f"image{i}" for i in (0, 1, 3, 4, 5, 6, 7, 8)]
     assert sent["refine"] is False

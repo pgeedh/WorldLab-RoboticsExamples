@@ -3,7 +3,7 @@
 # 🌍🤖 World Labs Robotics Examples: Version 2
 
 **From a text prompt to a world a robot can collide with**  
-*Worlds from [World Labs Atlas](https://atlas.worldlabs.ai) · Physics in MuJoCo · GPU simulation on [AMD ROCm](https://rocm.blogs.amd.com/)*
+*Worlds from [World Labs](https://github.com/worldlabsai) [Atlas](https://atlas.worldlabs.ai) · Physics in MuJoCo · GPU simulation on [AMD](https://github.com/AMD) [ROCm](https://rocm.blogs.amd.com/)*
 
 [![Version](https://img.shields.io/badge/version-2.0-success?style=for-the-badge)](#-version-2)
 [![World Labs Atlas](https://img.shields.io/badge/World%20Labs-Atlas%20API-black?style=for-the-badge)](https://docs.atlas.worldlabs.ai)
@@ -29,11 +29,11 @@
 | **Public scenes** | Marble links, which were private | A [3D viewer](docs/PUBLIC_VIEWER.md) hosted from this repository, open to anyone |
 | **Your Marble worlds** | Online until January 8, 2027 | [Saved to your computer](docs/MARBLE_SHUTDOWN.md) with one script |
 
-The 15 scenarios and the robot tasks carry over from Version 1.
+The 15 scenarios and the robot tasks carry over from Version 1, and [six new scenes](#-new-in-version-2-made-with-atlas) are ready to explore in 3D.
 
 ## 📖 About
 
-Hand-built simulation scenes are usually too clean, and real-world data is expensive. This repository has 15 prompts for messy, realistic places where robots struggle, from a cluttered bedroom to a collapsed building, and the scripts to turn them into simulation scenes:
+Hand-built simulation scenes are usually too clean, and real-world data is expensive. This repository has 21 prompts for messy, realistic places where robots struggle, from a cluttered bedroom to a collapsed building, and the scripts to turn them into simulation scenes:
 
 ```text
 prompt ──► Atlas: image, posed views, splats, mesh ──► MuJoCo scene ──► thousands of copies on an AMD GPU
@@ -46,7 +46,47 @@ AMD [completed its acquisition of World Labs](https://newsroom.amd.com/news/amd-
 Each blueprint below targets a specific robotics vision or interaction task. The prompts are excerpts; the generation script uses the full versions in [`prompts/scenarios.json`](prompts/scenarios.json).
 
 > [!NOTE]
-> The images are from Version 1, made with Marble. Their 3D links are gone because those worlds were not public ([#1](https://github.com/pgeedh/WorldLab-RoboticsExamples/issues/1)), and no Marble link will open after January 8, 2027. You can generate any of these scenes with Version 2: see [Quick Start](#-quick-start).
+> The scenes below the first section are from Version 1, made with Marble. Their 3D links are gone because those worlds were not public ([#1](https://github.com/pgeedh/WorldLab-RoboticsExamples/issues/1)), and no Marble link will open after January 8, 2027. You can generate any of these scenes with Version 2: see [Quick Start](#-quick-start).
+
+### 🤖 New in Version 2: made with Atlas
+
+Six new places for robots to work, generated with [World Labs Atlas](https://atlas.worldlabs.ai) at draft quality and ready for [simulation on AMD GPUs](docs/AMD_ROCM.md). Each comes with a robot task in [`prompts/core_collection.json`](prompts/core_collection.json).
+
+#### Workshop (Humanoid Tool Use)
+> **Task**: Take the hammer from the pegboard and put it in the open drawer of the red tool cabinet.
+
+![Workshop (Humanoid Tool Use)](worlds/api_renders/humanoid_workshop_tool_use_thumbnail.jpg)
+👉 **[Open in 3D](https://pgeedh.github.io/WorldLab-RoboticsExamples/viewer/?scene=humanoid_workshop_tool_use)**
+
+#### Laundromat (Cloth Folding)
+> **Task**: Pick one towel from the pile, fold it in quarters and stack it on the folded shirts.
+
+![Laundromat (Cloth Folding)](worlds/api_renders/laundromat_cloth_folding_thumbnail.jpg)
+👉 **[Open in 3D](https://pgeedh.github.io/WorldLab-RoboticsExamples/viewer/?scene=laundromat_cloth_folding)**
+
+#### Greenhouse (Harvesting)
+> **Task**: Find the ripe red tomatoes, pick them without bruising and place them in a crate. Leave the green ones.
+
+![Greenhouse (Harvesting)](worlds/api_renders/greenhouse_tomato_harvest_thumbnail.jpg)
+👉 **[Open in 3D](https://pgeedh.github.io/WorldLab-RoboticsExamples/viewer/?scene=greenhouse_tomato_harvest)**
+
+#### Parcel Depot (Bin Picking)
+> **Task**: Empty the wire bin: boxes go on the conveyor, soft mailers go in a blue tote.
+
+![Parcel Depot (Bin Picking)](worlds/api_renders/parcel_sorting_bin_picking_thumbnail.jpg)
+👉 **[Open in 3D](https://pgeedh.github.io/WorldLab-RoboticsExamples/viewer/?scene=parcel_sorting_bin_picking)**
+
+#### Laboratory (Bench Automation)
+> **Task**: Move one capped tube from the rack on the left bench to the centrifuge and close the lid.
+
+![Laboratory (Bench Automation)](worlds/api_renders/laboratory_bench_automation_thumbnail.jpg)
+👉 **[Open in 3D](https://pgeedh.github.io/WorldLab-RoboticsExamples/viewer/?scene=laboratory_bench_automation)**
+
+#### Restaurant Kitchen (Dishwashing)
+> **Task**: Load the stacked plates into the open dishwasher without touching the glasses.
+
+![Restaurant Kitchen (Dishwashing)](worlds/api_renders/commercial_kitchen_dishwashing_thumbnail.jpg)
+👉 **[Open in 3D](https://pgeedh.github.io/WorldLab-RoboticsExamples/viewer/?scene=commercial_kitchen_dishwashing)**
 
 ### 🏠 Domestic & Residential
 
@@ -138,7 +178,7 @@ Each blueprint below targets a specific robotics vision or interaction task. The
 
 | Path | What it is |
 | --- | --- |
-| [`prompts/scenarios.json`](prompts/scenarios.json) | The 15 world prompts |
+| [`prompts/scenarios.json`](prompts/scenarios.json) | The 21 world prompts |
 | [`prompts/core_collection.json`](prompts/core_collection.json) | Robot tasks to try in those worlds, such as "plug in the Ethernet cable" |
 | [`scripts/generation/generate_with_atlas.py`](scripts/generation/generate_with_atlas.py) | Prompt to splats, mesh and collision boxes |
 | [`scripts/sim/build_mujoco_scene.py`](scripts/sim/build_mujoco_scene.py) | World Labs GLB to a MuJoCo scene with working collision |

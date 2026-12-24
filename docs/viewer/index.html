@@ -68,9 +68,9 @@ try {
     // Marble files are Y-down; half a turn about X puts them upright.
     if (scene.source === "marble") splats.quaternion.set(1, 0, 0, 0);
     world.add(splats);
-    // Both kinds of file place the original viewpoint at the origin, facing -Z.
-    camera.position.set(0, 0, 0);
-    camera.quaternion.identity();
+    // Start where the scene was made from: the origin for Marble, a saved camera for Atlas.
+    camera.position.fromArray(scene.camera?.position ?? [0, 0, 0]);
+    camera.quaternion.fromArray(scene.camera?.quaternion ?? [0, 0, 0, 1]);
     try {
       await splats.initialized;
       if (splats === current) say(scene.credit);

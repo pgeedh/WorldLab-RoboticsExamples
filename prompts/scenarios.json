@@ -58,5 +58,29 @@
   {
     "name": "agricultural_field_crop",
     "prompt": "**System Role:** Ag-Bot Perception Lead. **Scene:** A cornfield devastated by wind damage (lodging). **Atmosphere:** Tangled biological chaos. **Details:** The corn stalks are not upright; they are bent at 45-degree angles, creating an impenetrable web. Weeds match the crop color perfectly (Green-on-Green segmentation challenge). **Lighting:** Dappled sunlight through the canopy, creating high-frequency shadow noise."
+  },
+  {
+    "name": "humanoid_workshop_tool_use",
+    "prompt": "A compact maintenance workshop seen from standing eye level in the middle of the room. A solid oak workbench with a steel vise runs along the left wall, under a pegboard of hammers, wrenches and clamps. A red rolling tool cabinet with one drawer open stands at the back, beside shelves of labelled plastic bins. A drill press stands on the right. The grey concrete floor is clear in the centre, with a coiled orange extension cord near the bench. Even daylight from high windows."
+  },
+  {
+    "name": "laundromat_cloth_folding",
+    "prompt": "A small neighbourhood laundromat seen from standing eye level. A row of stainless steel front-loading washers lines the left wall and stacked dryers line the right. A long white folding table in the centre holds a pile of crumpled towels, two folded shirts and a blue plastic laundry basket. A wire laundry cart stands in the aisle. Checkered vinyl floor, pale green tiled walls, soft ceiling light, no people."
+  },
+  {
+    "name": "greenhouse_tomato_harvest",
+    "prompt": "Inside a glasshouse with raised growing gutters, seen from the central concrete aisle at chest height. Rows of tomato vines on strings stand left and right, with clusters of red and green tomatoes at picking height. A flat harvest cart with grey crates waits in the aisle on two steel pipe rails. White ground cover, hanging irrigation lines, bright diffuse daylight."
+  },
+  {
+    "name": "parcel_sorting_bin_picking",
+    "prompt": "A parcel sorting station in a small depot, seen from standing eye level. A black conveyor belt curves from the back wall to the front right. Brown boxes, padded envelopes and soft plastic mailers lie jumbled in a large open wire bin in the centre. Blue plastic totes are stacked on a steel rack on the left. Yellow safety railing, sealed grey concrete floor, bright even ceiling light."
+  },
+  {
+    "name": "laboratory_bench_automation",
+    "prompt": "A bright life-science laboratory seen from standing eye level between two white benches. The left bench holds racks of capped test tubes, a pipette stand, a small centrifuge and a microscope. The right bench holds boxes of gloves, glass bottles with coloured caps and a balance. Wall cabinets with glass doors and a fume hood at the back. Clear pale blue floor, even white light, no people."
+  },
+  {
+    "name": "commercial_kitchen_dishwashing",
+    "prompt": "The dishwashing area of a restaurant kitchen after dinner, seen from standing eye level. A stainless steel sink with a spring spray tap is on the left, next to a counter crowded with stacked white plates, pans and a grey rack of glasses. A hood dishwasher stands open at the back. Steel shelves of clean pots hang on the right. Wet red quarry tile floor with a rubber mat, white tiled walls, warm ceiling light."
   }
 ]

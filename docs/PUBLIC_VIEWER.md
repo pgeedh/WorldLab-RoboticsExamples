@@ -4,7 +4,7 @@ Atlas files are private to your account, and Marble links stop working on Januar
 
 ## 1. Turn on GitHub Pages (once)
 
-In the repository, open **Settings > Pages**. Under **Build and deployment**, choose **Deploy from a branch**, then `main` and `/docs`. The viewer appears at <https://pgeedh.github.io/WorldLab-RoboticsExamples/viewer/> after a minute or two. It starts with one example scene by World Labs.
+In the repository, open **Settings > Pages**. Under **Build and deployment**, choose **Deploy from a branch**, then `main` and `/docs`. The viewer appears at <https://pgeedh.github.io/WorldLab-RoboticsExamples/viewer/> after a minute or two. It starts with six Atlas scenes and one example by World Labs.
 
 ## 2. Add your scenes
 

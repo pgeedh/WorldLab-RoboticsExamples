@@ -23,7 +23,6 @@ import sys
 import time
 import uuid
 from pathlib import Path
-from urllib.parse import urlparse
 
 import numpy as np
 import requests
@@ -86,12 +85,13 @@ class Atlas:
             raise SystemExit(f"{task} failed: {operation['error'].get('message')}")
         return operation["response"]
 
-    def download(self, asset, stem):
+    def download(self, asset, name):
+        """Save an asset. Atlas URLs carry no file extension, so the caller names it."""
         url = self.call("POST", f"/assets/{asset['assetId']}:createReadUrl", {})["readUrl"]
         # The signed URL carries its own access; never send the API key to it.
         response = self.http.request("GET", url, timeout=120)
         response.raise_for_status()
-        path = self.folder / (stem + Path(urlparse(url).path).suffix)
+        path = self.folder / name
         path.write_bytes(response.content)
         return path
 
@@ -151,12 +151,12 @@ def views(atlas, prompt, seed):
     image = atlas.run("image", "atlasTextToImage", {"prompt": prompt, "aspectRatio": "16:9", "seed": seed})
     source = {"imageAsset": {"assetId": image["frames"][0]["imageAsset"]["assetId"]}}
     first = atlas.run("pose", "images2PosedRGBD", {"frames": [source], "targetResolution": GRID})["frames"][0]
-    atlas.download(first["imageAsset"], "view_00")
-    depth = median_depth(atlas.download(first["depth"]["depthAsset"], "depth_00"))
+    atlas.download(first["imageAsset"], "view_00.jpg")
+    depth = median_depth(atlas.download(first["depth"]["depthAsset"], "depth_00.exr"))
     made = atlas.run("views", "atlasGenerate", {
         "contextFrames": [by_id(first)], "targetCameras": look_around(first["camera"], depth), "returnDepth": True})
     for i, frame in enumerate(made["frames"], 1):
-        atlas.download(frame["imageAsset"], f"view_{i:02}")
+        atlas.download(frame["imageAsset"], f"view_{i:02}.jpg")
     frames = [by_id(f) for f in [first, *made["frames"]]]
     (atlas.folder / "frames.json").write_text(json.dumps(frames, indent=2))
     print(f"\nLook at the view_* images in {atlas.folder}. To drop one that disagrees with\n"
@@ -174,10 +174,10 @@ def world(atlas, refine, drop):
     name = "refined" if refine else "draft"
     made = atlas.run(f"splats_{name}", "posedImages2Splats", request)
     splats = max(made["refinedSplats"].items(), key=lambda item: int(item[0]))[1] if refine else made["draftSplat"]
-    atlas.download(splats, f"splats_{name}")
+    atlas.download(splats, f"splats_{name}.spz")
     mesh = atlas.run(f"mesh_{name}", "splats2Mesh", {
         "splatAsset": {"assetId": splats["assetId"]}, "textureMode": "vertex_color", "colliderBoxes": {}})
-    glb, boxes = atlas.download(mesh["mesh"], f"mesh_{name}"), atlas.download(mesh["colliderBoxes"], f"boxes_{name}")
+    glb, boxes = atlas.download(mesh["mesh"], f"mesh_{name}.glb"), atlas.download(mesh["colliderBoxes"], f"boxes_{name}.glb")
     print(f"\nNext, build a MuJoCo scene:\n  python3 scripts/sim/build_mujoco_scene.py {glb} --source atlas "
           f"--collider-boxes {boxes} --out worlds/sim/{atlas.folder.name}")
 

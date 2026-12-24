@@ -57,6 +57,10 @@ def publish(root, dry_run=False):
         scenes[name] = {"name": name, "title": name.replace("_", " ").capitalize().replace(" pcb", " PCB"),
                         "file": f"scenes/{name}.spz", "source": model.lower(),
                         "credit": f"Made with World Labs {model}."}
+        frames = path.with_name("frames.json")
+        if model == "Atlas" and frames.exists():
+            pose = json.loads(frames.read_text())[0]["camera"]["extrinsics"]
+            scenes[name]["camera"] = {"position": pose["position"], "quaternion": pose["quaternion"]}
         text = link_readme(text, name)
     if done and not dry_run:
         # Your own scenes come first, so one of them opens by default.
