@@ -26,6 +26,7 @@
 | **World generation** | Marble 0.1-mini | [Atlas](https://docs.atlas.worldlabs.ai): images, posed views, Gaussian splats and meshes |
 | **Simulation** | Manual import steps | One command builds a MuJoCo scene with working collision |
 | **Scale** | One scene at a time | Many copies at once with MuJoCo Warp, with a [guide for AMD Instinct GPUs](docs/AMD_ROCM.md) |
+| **Public scenes** | Marble links, which were private | A [3D viewer](docs/PUBLIC_VIEWER.md) hosted from this repository, open to anyone |
 | **Your Marble worlds** | Online until January 8, 2027 | [Saved to your computer](docs/MARBLE_SHUTDOWN.md) with one script |
 
 The 15 scenarios and the robot tasks carry over from Version 1.
@@ -142,6 +143,8 @@ Each blueprint below targets a specific robotics vision or interaction task. The
 | [`scripts/generation/generate_with_atlas.py`](scripts/generation/generate_with_atlas.py) | Prompt to splats, mesh and collision boxes |
 | [`scripts/sim/build_mujoco_scene.py`](scripts/sim/build_mujoco_scene.py) | World Labs GLB to a MuJoCo scene with working collision |
 | [`scripts/sim/run_mjwarp.py`](scripts/sim/run_mjwarp.py) | Many copies of a scene at once with MuJoCo Warp |
+| [`docs/viewer/`](docs/viewer/index.html) | Public 3D viewer for the scenes |
+| [`scripts/publish_scenes.py`](scripts/publish_scenes.py) | Adds your worlds to the viewer and the README |
 | [`scripts/archive_marble.py`](scripts/archive_marble.py) | Saves Marble worlds before the shutdown |
 | [`scripts/check_links.py`](scripts/check_links.py) | Finds world links that are not public |
 
@@ -181,6 +184,10 @@ These calls cost credits. The script stops between the two stages so you can che
 ### 3. Scale up on an AMD GPU
 
 [docs/AMD_ROCM.md](docs/AMD_ROCM.md) runs the same scene in AMD's MuJoCo Warp container.
+
+### 4. Share your scenes
+
+Atlas files are private, so this repository includes its own viewer. [docs/PUBLIC_VIEWER.md](docs/PUBLIC_VIEWER.md) shows how to publish your worlds for anyone to walk through.
 
 ### Working with a coding agent
 

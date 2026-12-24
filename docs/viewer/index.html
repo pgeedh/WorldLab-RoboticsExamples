@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>World Labs Robotics Examples: 3D scenes</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #111; color: #eee; font: 15px/1.45 system-ui, sans-serif; }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; touch-action: none; }
+  header { position: fixed; top: 12px; left: 12px; max-width: min(340px, calc(100vw - 24px)); box-sizing: border-box;
+           padding: 12px 14px; background: #111d; border-radius: 8px; }
+  h1 { font-size: 16px; margin: 0 0 8px; }
+  select { width: 100%; font: inherit; padding: 6px; background: #222; color: inherit; border: 1px solid #555; border-radius: 5px; }
+  p { margin: 8px 0 0; }
+  a { color: #8cc8ff; }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/",
+  "@sparkjsdev/spark": "https://cdn.jsdelivr.net/npm/@sparkjsdev/spark@2.4.0/dist/spark.module.js"
+} }
+</script>
+</head>
+<body>
+<header>
+  <h1>World Labs Robotics Examples</h1>
+  <select id="scenes" aria-label="Scene"></select>
+  <p id="status" role="status">Loading…</p>
+  <p>Drag to look, W A S D to move, R and F for up and down. <a href="https://github.com/pgeedh/WorldLab-RoboticsExamples">About this project</a></p>
+</header>
+<script type="module">
+import * as THREE from "three";
+import { SparkControls, SparkRenderer, SplatMesh } from "@sparkjsdev/spark";
+
+const status = document.getElementById("status");
+const picker = document.getElementById("scenes");
+const say = (text) => { status.textContent = text; };
+
+try {
+  const scenes = await (await fetch("scenes.json")).json();
+  for (const { name, title } of scenes) picker.add(new Option(title, name));
+
+  const renderer = new THREE.WebGLRenderer({ antialias: false });
+  document.body.prepend(renderer.domElement);
+  const world = new THREE.Scene();
+  world.add(new SparkRenderer({ renderer }));
+  const camera = new THREE.PerspectiveCamera(70, 1, 0.01, 1000);
+  const controls = new SparkControls({ canvas: renderer.domElement });
+
+  const resize = () => {
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    renderer.setSize(innerWidth, innerHeight);
+    camera.aspect = innerWidth / innerHeight;
+    camera.updateProjectionMatrix();
+  };
+  addEventListener("resize", resize);
+  resize();
+
+  let current;
+  const show = async (name) => {
+    const scene = scenes.find((s) => s.name === name) ?? scenes[0];
+    picker.value = scene.name;
+    history.replaceState(null, "", `?scene=${scene.name}`);
+    say(`Loading ${scene.title}…`);
+    if (current) { world.remove(current); current.dispose(); }
+    const splats = current = new SplatMesh({ url: scene.file });
+    // Marble files are Y-down; half a turn about X puts them upright.
+    if (scene.source === "marble") splats.quaternion.set(1, 0, 0, 0);
+    world.add(splats);
+    // Both kinds of file place the original viewpoint at the origin, facing -Z.
+    camera.position.set(0, 0, 0);
+    camera.quaternion.identity();
+    try {
+      await splats.initialized;
+      if (splats === current) say(scene.credit);
+    } catch (error) {
+      if (splats === current) say("This scene could not be loaded.");
+      console.error(error);
+    }
+  };
+  picker.addEventListener("change", () => { show(picker.value); picker.blur(); });
+  renderer.setAnimationLoop(() => { controls.update(camera); renderer.render(world, camera); });
+  await show(new URLSearchParams(location.search).get("scene"));
+} catch (error) {
+  say("The viewer could not start. It needs a browser with WebGL 2.");
+  console.error(error);
+}
+</script>
+</body>
+</html>
