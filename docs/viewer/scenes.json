@@ -1,7 +1,7 @@
 [
   {
     "name": "humanoid_workshop_tool_use",
-    "title": "Humanoid workshop tool use",
+    "title": "Workshop",
     "file": "scenes/humanoid_workshop_tool_use.spz",
     "source": "atlas",
     "credit": "Made with World Labs Atlas.",
@@ -21,7 +21,7 @@
   },
   {
     "name": "laundromat_cloth_folding",
-    "title": "Laundromat cloth folding",
+    "title": "Laundromat",
     "file": "scenes/laundromat_cloth_folding.spz",
     "source": "atlas",
     "credit": "Made with World Labs Atlas.",
@@ -41,7 +41,7 @@
   },
   {
     "name": "greenhouse_tomato_harvest",
-    "title": "Greenhouse tomato harvest",
+    "title": "Greenhouse",
     "file": "scenes/greenhouse_tomato_harvest.spz",
     "source": "atlas",
     "credit": "Made with World Labs Atlas.",
@@ -61,7 +61,7 @@
   },
   {
     "name": "parcel_sorting_bin_picking",
-    "title": "Parcel sorting bin picking",
+    "title": "Parcel depot",
     "file": "scenes/parcel_sorting_bin_picking.spz",
     "source": "atlas",
     "credit": "Made with World Labs Atlas.",
@@ -81,7 +81,7 @@
   },
   {
     "name": "laboratory_bench_automation",
-    "title": "Laboratory bench automation",
+    "title": "Laboratory",
     "file": "scenes/laboratory_bench_automation.spz",
     "source": "atlas",
     "credit": "Made with World Labs Atlas.",
@@ -101,7 +101,7 @@
   },
   {
     "name": "commercial_kitchen_dishwashing",
-    "title": "Commercial kitchen dishwashing",
+    "title": "Restaurant kitchen",
     "file": "scenes/commercial_kitchen_dishwashing.spz",
     "source": "atlas",
     "credit": "Made with World Labs Atlas.",
@@ -121,7 +121,7 @@
   },
   {
     "name": "domestic_kitchen_robotics",
-    "title": "Domestic kitchen robotics",
+    "title": "Home kitchen",
     "file": "scenes/domestic_kitchen_robotics.spz",
     "source": "atlas",
     "credit": "Made with World Labs Atlas.",
@@ -141,7 +141,7 @@
   },
   {
     "name": "cluttered_bedroom_manipulation",
-    "title": "Cluttered bedroom manipulation",
+    "title": "Bedroom",
     "file": "scenes/cluttered_bedroom_manipulation.spz",
     "source": "atlas",
     "credit": "Made with World Labs Atlas.",
@@ -161,7 +161,7 @@
   },
   {
     "name": "messy_airbnb_living_room",
-    "title": "Messy airbnb living room",
+    "title": "Holiday rental",
     "file": "scenes/messy_airbnb_living_room.spz",
     "source": "atlas",
     "credit": "Made with World Labs Atlas.",
@@ -181,7 +181,7 @@
   },
   {
     "name": "electronic_assembly_line_pcb",
-    "title": "Electronic assembly line PCB",
+    "title": "Electronics bench",
     "file": "scenes/electronic_assembly_line_pcb.spz",
     "source": "atlas",
     "credit": "Made with World Labs Atlas.",

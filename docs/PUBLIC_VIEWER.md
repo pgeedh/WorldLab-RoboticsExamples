@@ -19,13 +19,13 @@ Then publish them:
 ```bash
 python3 scripts/publish_scenes.py --dry-run   # check the list and sizes
 python3 scripts/publish_scenes.py
-git add docs/viewer README.md
+git add docs/viewer worlds/api_renders README.md
 git commit -m "Publish 3D scenes"
 git push
 git push --force origin "$(git commit-tree 'HEAD:docs' -m 'Publish the 3D viewer'):refs/heads/gh-pages"
 ```
 
-The script copies the splats into the viewer and adds an **Open in 3D** link under each scene shown in the README. The last command puts the viewer online. It replaces the whole `gh-pages` branch, so never edit that branch by hand.
+The script copies the splats into the viewer and rebuilds the picture table in the README. The last command puts the viewer online. It replaces the whole `gh-pages` branch, so never edit that branch by hand.
 
 ## Good to know
 

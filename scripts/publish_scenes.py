@@ -6,7 +6,7 @@
 
 Takes Gaussian splats from worlds/archive/ (Marble, saved by archive_marble.py)
 and worlds/atlas/ (made by generate_with_atlas.py), copies them into the viewer
-and links each scene from the README. Atlas replaces Marble where both exist.
+and rebuilds the picture table in the README. Atlas replaces Marble where both exist.
 Nothing is online until you commit and push. See docs/PUBLIC_VIEWER.md.
 """
 import argparse
@@ -32,18 +32,20 @@ def find_splats(root, name):
     return None
 
 
-def link_readme(text, name):
-    """Add or refresh the 3D link under a scenario's image."""
-    link = f"[Open in 3D]({SITE}?scene={name})\n"
-    pattern = rf"(!\[[^\]]*\]\(worlds/api_renders/{name}_thumbnail\.jpg\)\n)(?:\n?\[Open in 3D\].*\n)?"
-    return re.sub(pattern, lambda match: match[1] + "\n" + link, text)
+def gallery(scenarios):
+    """A two-column table of pictures, each linked to its scene in the viewer."""
+    cells = [f'<td width="50%" valign="top"><a href="{SITE}?scene={s["name"]}"><img src="worlds/api_renders/{s["name"]}_thumbnail.jpg" '
+             f'alt="{s["title"]}"></a><br><b>{s["title"]}</b><br>{s["task"]}</td>' for s in scenarios]
+    rows = ["<tr>\n" + "\n".join(cells[i:i + 2]) + "\n</tr>" for i in range(0, len(cells), 2)]
+    return "<table>\n" + "\n".join(rows) + "\n</table>"
 
 
 def publish(root, dry_run=False):
     viewer, readme = root / "docs/viewer", root / "README.md"
     scenes = {s["name"]: s for s in json.loads((viewer / "scenes.json").read_text("utf-8"))}
-    text, done = readme.read_text("utf-8"), []
-    for scenario in json.loads((root / "prompts/scenarios.json").read_text("utf-8")):
+    scenarios = json.loads((root / "prompts/scenarios.json").read_text("utf-8"))
+    done = []
+    for scenario in scenarios:
         name = scenario["name"]
         found = find_splats(root, name)
         if not found:
@@ -54,18 +56,23 @@ def publish(root, dry_run=False):
             continue
         (viewer / "scenes").mkdir(exist_ok=True)
         shutil.copyfile(path, viewer / "scenes" / f"{name}.spz")
-        scenes[name] = {"name": name, "title": name.replace("_", " ").capitalize().replace(" pcb", " PCB"),
+        scenes[name] = {"name": name, "title": scenario["title"],
                         "file": f"scenes/{name}.spz", "source": model.lower(),
                         "credit": f"Made with World Labs {model}."}
         frames = path.with_name("frames.json")
         if model == "Atlas" and frames.exists():
             pose = json.loads(frames.read_text())[0]["camera"]["extrinsics"]
             scenes[name]["camera"] = {"position": pose["position"], "quaternion": pose["quaternion"]}
-        text = link_readme(text, name)
+        picture = path.with_name("view_00.jpg")
+        if model == "Atlas" and picture.exists():
+            shutil.copyfile(picture, root / f"worlds/api_renders/{name}_thumbnail.jpg")
     if done and not dry_run:
         # Your own scenes come first, so one of them opens by default.
         ordered = sorted(scenes.values(), key=lambda s: s["file"].startswith("http"))
         (viewer / "scenes.json").write_text(json.dumps(ordered, indent=2) + "\n", "utf-8")
+        table = gallery([s for s in scenarios if s["name"] in scenes])
+        text = re.sub(r"(<!-- scenes -->\n).*?(<!-- /scenes -->)", lambda m: f"{m[1]}{table}\n{m[2]}",
+                      readme.read_text("utf-8"), flags=re.S)
         readme.write_text(text, "utf-8")
     return done
 
