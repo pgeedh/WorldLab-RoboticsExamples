@@ -28,7 +28,8 @@ def test_publish_adds_scenes_and_readme_links(tmp_path):
     for _ in range(2):  # running again changes nothing
         publish_scenes.publish(tmp_path)
         text = (tmp_path / "README.md").read_text("utf-8")
-        assert [text.count(f"?scene={n})") for n in names] == [1] * len(names)
+        shown = [n for n in names if f"{n}_thumbnail.jpg" in before]
+        assert shown and [text.count(f"?scene={n})") for n in shown] == [1] * len(shown)
         scenes = {s["name"]: s for s in json.loads((tmp_path / "docs/viewer/scenes.json").read_text("utf-8"))}
         assert scenes[names[0]]["source"] == "marble" and scenes[names[1]]["source"] == "atlas"
         assert scenes[names[1]]["camera"] == pose and "camera" not in scenes[names[0]]

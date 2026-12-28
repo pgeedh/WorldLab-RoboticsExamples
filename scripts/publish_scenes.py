@@ -34,9 +34,9 @@ def find_splats(root, name):
 
 def link_readme(text, name):
     """Add or refresh the 3D link under a scenario's image."""
-    link = f"👉 **[Open in 3D]({SITE}?scene={name})**\n"
-    pattern = rf"(!\[[^\]]*\]\(worlds/api_renders/{name}_thumbnail\.jpg\)\n)(?:👉 .*\n)?"
-    return re.sub(pattern, lambda match: match[1] + link, text)
+    link = f"[Open in 3D]({SITE}?scene={name})\n"
+    pattern = rf"(!\[[^\]]*\]\(worlds/api_renders/{name}_thumbnail\.jpg\)\n)(?:\n?\[Open in 3D\].*\n)?"
+    return re.sub(pattern, lambda match: match[1] + "\n" + link, text)
 
 
 def publish(root, dry_run=False):

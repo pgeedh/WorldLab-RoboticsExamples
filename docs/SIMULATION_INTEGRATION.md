@@ -25,7 +25,9 @@ To look at one, run `python3 -m mujoco.viewer --mjcf=worlds/mujoco/laundromat_cl
 MuJoCo cannot load GLB files. It also replaces every colliding mesh with its convex hull, so a room becomes one solid block. The converter keeps the mesh for looks and builds collision from boxes:
 
 ```bash
-# No key needed: the example mesh from the Quick Start
+# No key needed: an example mesh published by World Labs
+mkdir -p worlds/sim
+curl -L --output-dir worlds/sim -O https://wlt-ai-cdn.art/example_exports/rustic_kitchen_with_natural_light/rustic_kitchen_with_natural_light_collider.glb
 python3 scripts/sim/build_mujoco_scene.py worlds/sim/rustic_kitchen_with_natural_light_collider.glb \
   --source marble-api --out worlds/sim/kitchen
 
@@ -37,6 +39,8 @@ python3 scripts/sim/build_mujoco_scene.py worlds/archive/hospital_corridor_medic
 python3 scripts/sim/build_mujoco_scene.py worlds/atlas/domestic_kitchen_robotics/mesh_draft.glb --source atlas \
   --collider-boxes worlds/atlas/domestic_kitchen_robotics/boxes_draft.glb --out worlds/sim/domestic_kitchen
 ```
+
+![The example mesh in MuJoCo on the left, and the collision boxes built from it on the right](mujoco_kitchen.png)
 
 - **Precision:** without Atlas boxes, collision is a grid of 10 cm cells, so surfaces can sit up to 10 cm proud of the mesh. That suits navigation. For grasping, use a smaller `--voxel` and add the objects you want to pick up as separate bodies.
 - **Holes:** generated meshes are not watertight. A floor plane at z = 0 stops robots falling through; use `--no-floor` for sloped ground.

@@ -2,11 +2,9 @@
 
 Atlas files are private to your account, and Marble links stop working on January 8, 2027. The viewer in [`docs/viewer`](viewer/index.html) avoids both: it serves the scenes from this repository through GitHub Pages, so anyone can walk through them without an account.
 
-## 1. Turn on GitHub Pages (once)
+The viewer is online at <https://pgeedh.github.io/WorldLab-RoboticsExamples/viewer/>. GitHub Pages serves it from the `gh-pages` branch, which holds a copy of the `docs` folder.
 
-In the repository, open **Settings > Pages**. Under **Build and deployment**, choose **Deploy from a branch**, then `main` and `/docs`. The viewer appears at <https://pgeedh.github.io/WorldLab-RoboticsExamples/viewer/> after a minute or two. It starts with ten Atlas scenes and one example by World Labs.
-
-## 2. Add your scenes
+## Add your scenes
 
 Save your Marble worlds before January 8, 2027, make new ones with Atlas, or both:
 
@@ -24,9 +22,10 @@ python3 scripts/publish_scenes.py
 git add docs/viewer README.md
 git commit -m "Publish 3D scenes"
 git push
+git push --force origin "$(git commit-tree 'HEAD:docs' -m 'Publish the 3D viewer'):refs/heads/gh-pages"
 ```
 
-This copies the splats into the viewer and adds an **Open in 3D** link under each scene in the README. Pushing makes them public.
+The script copies the splats into the viewer and adds an **Open in 3D** link under each scene shown in the README. The last command puts the viewer online. It replaces the whole `gh-pages` branch, so never edit that branch by hand.
 
 ## Good to know
 

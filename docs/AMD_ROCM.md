@@ -6,7 +6,7 @@
 
 ## 1. Build a scene
 
-Use a ready-made one from [`worlds/mujoco/`](../worlds/mujoco), or build your own with the [Quick Start](../README.md#-quick-start).
+Use a ready-made one from [`worlds/mujoco/`](../worlds/mujoco), or [generate your own](../README.md#generate-a-scene).
 
 ## 2. Build AMD's container
 
