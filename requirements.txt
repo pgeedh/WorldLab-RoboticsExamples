@@ -1,2 +1,8 @@
-requests>=2.28.0
-python-dotenv>=1.0.0
+requests>=2.28
+numpy>=1.26
+OpenEXR>=3.3
+trimesh>=4.4
+mujoco>=3.3
+mujoco-warp>=3.9
+warp-lang>=1.13
+pytest>=8

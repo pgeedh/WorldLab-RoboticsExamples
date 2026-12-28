@@ -78,5 +78,76 @@
         "environment_ref": "disaster_rubble_search"
       }
     ]
+  },
+  {
+    "category": "Version 2: Atlas Scenes",
+    "prompts": [
+      {
+        "id": "manip_tool_01",
+        "title": "Workshop (Humanoid Tool Use)",
+        "prompt_template": "Take the hammer from the pegboard and put it in the open drawer of the red tool cabinet.",
+        "environment_ref": "humanoid_workshop_tool_use",
+        "metrics": [
+          "Task success",
+          "Grasp slips",
+          "Time"
+        ]
+      },
+      {
+        "id": "manip_cloth_02",
+        "title": "Laundromat (Cloth Folding)",
+        "prompt_template": "Pick one towel from the pile, fold it in quarters and stack it on the folded shirts.",
+        "environment_ref": "laundromat_cloth_folding",
+        "metrics": [
+          "Fold accuracy",
+          "Dropped items",
+          "Time"
+        ]
+      },
+      {
+        "id": "manip_harvest_01",
+        "title": "Greenhouse (Harvesting)",
+        "prompt_template": "Find the ripe red tomatoes, pick them without bruising and place them in a crate. Leave the green ones.",
+        "environment_ref": "greenhouse_tomato_harvest",
+        "metrics": [
+          "Ripe fruit picked",
+          "Unripe fruit picked",
+          "Peak grip force"
+        ]
+      },
+      {
+        "id": "manip_bin_01",
+        "title": "Parcel Depot (Bin Picking)",
+        "prompt_template": "Empty the wire bin: boxes go on the conveyor, soft mailers go in a blue tote.",
+        "environment_ref": "parcel_sorting_bin_picking",
+        "metrics": [
+          "Picks per minute",
+          "Double picks",
+          "Sorting errors"
+        ]
+      },
+      {
+        "id": "manip_lab_01",
+        "title": "Laboratory (Bench Automation)",
+        "prompt_template": "Move one capped tube from the rack on the left bench to the centrifuge and close the lid.",
+        "environment_ref": "laboratory_bench_automation",
+        "metrics": [
+          "Placement error",
+          "Spills",
+          "Time"
+        ]
+      },
+      {
+        "id": "manip_dish_01",
+        "title": "Restaurant Kitchen (Dishwashing)",
+        "prompt_template": "Load the stacked plates into the open dishwasher without touching the glasses.",
+        "environment_ref": "commercial_kitchen_dishwashing",
+        "metrics": [
+          "Breakages",
+          "Plates per minute",
+          "Slips on wet floor"
+        ]
+      }
+    ]
   }
 ]

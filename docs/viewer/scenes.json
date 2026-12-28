@@ -1,0 +1,209 @@
+[
+  {
+    "name": "humanoid_workshop_tool_use",
+    "title": "Workshop",
+    "file": "scenes/humanoid_workshop_tool_use.spz",
+    "source": "atlas",
+    "credit": "Made with World Labs Atlas.",
+    "camera": {
+      "position": [
+        0.0,
+        1.503481149673462,
+        0.0
+      ],
+      "quaternion": [
+        -0.12017994057015659,
+        0.0005031956664217945,
+        0.004156634354396582,
+        0.9927432956557897
+      ]
+    }
+  },
+  {
+    "name": "laundromat_cloth_folding",
+    "title": "Laundromat",
+    "file": "scenes/laundromat_cloth_folding.spz",
+    "source": "atlas",
+    "credit": "Made with World Labs Atlas.",
+    "camera": {
+      "position": [
+        0.0,
+        1.4992961883544922,
+        0.0
+      ],
+      "quaternion": [
+        -0.0447786769158167,
+        -7.794058878000735e-05,
+        -0.0017388252101457667,
+        0.998995415658061
+      ]
+    }
+  },
+  {
+    "name": "greenhouse_tomato_harvest",
+    "title": "Greenhouse",
+    "file": "scenes/greenhouse_tomato_harvest.spz",
+    "source": "atlas",
+    "credit": "Made with World Labs Atlas.",
+    "camera": {
+      "position": [
+        0.0,
+        1.3063750267028809,
+        0.0
+      ],
+      "quaternion": [
+        -0.03050403066960604,
+        -2.207948083723398e-05,
+        -0.0007234846604675727,
+        0.9995343816974733
+      ]
+    }
+  },
+  {
+    "name": "parcel_sorting_bin_picking",
+    "title": "Parcel depot",
+    "file": "scenes/parcel_sorting_bin_picking.spz",
+    "source": "atlas",
+    "credit": "Made with World Labs Atlas.",
+    "camera": {
+      "position": [
+        0.0,
+        1.313156008720398,
+        0.0
+      ],
+      "quaternion": [
+        -0.03895941323124029,
+        -0.0003171681623831794,
+        -0.00813453813486446,
+        0.9992076324840432
+      ]
+    }
+  },
+  {
+    "name": "laboratory_bench_automation",
+    "title": "Laboratory",
+    "file": "scenes/laboratory_bench_automation.spz",
+    "source": "atlas",
+    "credit": "Made with World Labs Atlas.",
+    "camera": {
+      "position": [
+        0.0,
+        0.8569276332855225,
+        0.0
+      ],
+      "quaternion": [
+        -0.021932397386377096,
+        -2.5877859819421712e-05,
+        -0.0011796073986298727,
+        0.9997587598023873
+      ]
+    }
+  },
+  {
+    "name": "commercial_kitchen_dishwashing",
+    "title": "Restaurant kitchen",
+    "file": "scenes/commercial_kitchen_dishwashing.spz",
+    "source": "atlas",
+    "credit": "Made with World Labs Atlas.",
+    "camera": {
+      "position": [
+        0.0,
+        1.5066344738006592,
+        0.0
+      ],
+      "quaternion": [
+        -0.07171095475473051,
+        -0.0003645485741394628,
+        -0.0050704289982086825,
+        0.9974125008351741
+      ]
+    }
+  },
+  {
+    "name": "domestic_kitchen_robotics",
+    "title": "Home kitchen",
+    "file": "scenes/domestic_kitchen_robotics.spz",
+    "source": "atlas",
+    "credit": "Made with World Labs Atlas.",
+    "camera": {
+      "position": [
+        0.0,
+        1.3352770805358887,
+        0.0
+      ],
+      "quaternion": [
+        -0.14208683856052778,
+        -0.0003132425789158571,
+        -0.0021822126176774793,
+        0.9898517414921552
+      ]
+    }
+  },
+  {
+    "name": "cluttered_bedroom_manipulation",
+    "title": "Bedroom",
+    "file": "scenes/cluttered_bedroom_manipulation.spz",
+    "source": "atlas",
+    "credit": "Made with World Labs Atlas.",
+    "camera": {
+      "position": [
+        0.0,
+        1.1946362257003784,
+        0.0
+      ],
+      "quaternion": [
+        -0.1477105953049922,
+        0.00015315816669762253,
+        0.0010255054848508076,
+        0.9890300829174618
+      ]
+    }
+  },
+  {
+    "name": "messy_airbnb_living_room",
+    "title": "Holiday rental",
+    "file": "scenes/messy_airbnb_living_room.spz",
+    "source": "atlas",
+    "credit": "Made with World Labs Atlas.",
+    "camera": {
+      "position": [
+        0.0,
+        0.8274889588356018,
+        0.0
+      ],
+      "quaternion": [
+        -0.047562602089232055,
+        -0.00013075461602866413,
+        -0.0027459839130762817,
+        0.9988644759716309
+      ]
+    }
+  },
+  {
+    "name": "electronic_assembly_line_pcb",
+    "title": "Electronics bench",
+    "file": "scenes/electronic_assembly_line_pcb.spz",
+    "source": "atlas",
+    "credit": "Made with World Labs Atlas.",
+    "camera": {
+      "position": [
+        0.0,
+        0.8622061014175415,
+        0.0
+      ],
+      "quaternion": [
+        -0.09213788092045218,
+        9.771117037007764e-05,
+        0.0010559768888336685,
+        0.9957456935708162
+      ]
+    }
+  },
+  {
+    "name": "worldlabs_example_kitchen",
+    "title": "Rustic kitchen (World Labs example)",
+    "file": "https://wlt-ai-cdn.art/example_exports/rustic_kitchen_with_natural_light/rustic_kitchen_with_natural_light_500k.spz",
+    "source": "marble",
+    "credit": "Example scene by World Labs, made with Marble."
+  }
+]
