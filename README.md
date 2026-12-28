@@ -90,4 +90,4 @@ Add a prompt and a robot task to [`prompts/scenarios.json`](prompts/scenarios.js
 
 ## License
 
-[MIT](LICENSE). Made by [Pruthvi Geedh](https://github.com/pgeedh). Not affiliated with AMD or World Labs.
+[MIT + No Capture 1.1](LICENSE) (`LicenseRef-MITNC-1.1`, source-available). It has MIT-style terms but excludes the AI companies described in Section 2. Made by [Pruthvi Geedh](https://github.com/pgeedh). Not affiliated with AMD or World Labs.
